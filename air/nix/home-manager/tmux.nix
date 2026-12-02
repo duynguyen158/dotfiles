@@ -122,8 +122,8 @@ in
         done
       fi
 
-      # Update agent theme files — Pi/OMP watch ~/.{pi,omp}/agent/themes/night-owl.json.
-      # Keep Herdr's writable runtime config in the same appearance-aware loop.
+      # Update legacy Pi theme file — Pi watches ~/.pi/agent/themes/night-owl.json.
+      # OMP and Herdr 0.9.5+ track Ghostty's Mode 2031 appearance changes natively.
       update_agent_theme() {
         local agent_dir="$1"
         local themes_dir="$agent_dir/themes"
@@ -137,7 +137,6 @@ in
       }
 
       update_agent_theme "$HOME/.pi/agent"
-      update_agent_theme "$HOME/.omp/agent"
 
       # Helix has no RPC/remote-control surface for already-running sessions,
       # but Home Manager's own onChange hook for helix config/theme files
@@ -157,54 +156,6 @@ in
 
       update_helix_theme
 
-      update_herdr_config() {
-        local config="$HOME/.config/herdr/config.toml"
-        local runtime="$HOME/.config/herdr/runtime-config.toml"
-        local herdr="/etc/profiles/per-user/$(id -un)/bin/herdr"
-
-        [ -f "$config" ] || return 0
-        cp "$config" "$runtime" || return 0
-        if [ "$mode" = "dark" ]; then
-          /usr/bin/sed -i.bak \
-            -e '/^\[theme\.custom\]$/,/^\[theme\.custom\.dark\]$/ {
-              s/^[[:space:]]*panel_bg = .*/panel_bg = "#011627"/
-              s/^[[:space:]]*accent = .*/accent = "#6f8793"/
-              s/^[[:space:]]*surface_dim = .*/surface_dim = "#011627"/
-              s/^[[:space:]]*active_row_bg = .*/active_row_bg = "#0b253a"/
-              s/^[[:space:]]*selection_bg = .*/selection_bg = "#1d3b53"/
-            }' \
-            "$runtime"
-          rm -f "$runtime.bak"
-        else
-          /usr/bin/sed -i.bak \
-            -e '/^\[theme\.custom\]$/,/^\[theme\.custom\.dark\]$/ {
-              s/^[[:space:]]*panel_bg = .*/panel_bg = "#f0f0f0"/
-              s/^[[:space:]]*accent = .*/accent = "#536767"/
-              s/^[[:space:]]*surface_dim = .*/surface_dim = "#f0f0f0"/
-              s/^[[:space:]]*active_row_bg = .*/active_row_bg = "#d3e8f8"/
-              s/^[[:space:]]*selection_bg = .*/selection_bg = "#c2e2f9"/
-            }' \
-            "$runtime"
-          rm -f "$runtime.bak"
-        fi
-        if ! HERDR_CONFIG_PATH="$runtime" "$herdr" server reload-config >/dev/null 2>&1; then
-          local server_pid
-          server_pid=$(ps -eo pid,command 2>/dev/null | grep '[h]erdr server' | awk '{print $1}' | head -n 1)
-          if [ -n "$server_pid" ]; then
-            local server_bin
-            server_bin=$(lsof -p "$server_pid" 2>/dev/null | awk '$4 == "txt" && $NF ~ /\/herdr$/ {print $NF; exit}')
-            if [ -n "$server_bin" ] && [ -x "$server_bin" ]; then
-              if ! HERDR_CONFIG_PATH="$runtime" "$server_bin" config check >/dev/null 2>&1; then
-                /usr/bin/sed -i.bak -e '/^\[theme\.custom\.dark\]$/,/^\[terminal\]$/ { /^\[terminal\]$/!d; }' "$runtime"
-                rm -f "$runtime.bak"
-              fi
-              HERDR_CONFIG_PATH="$runtime" "$server_bin" server reload-config >/dev/null 2>&1 || true
-            fi
-          fi
-        fi
-      }
-
-      update_herdr_config
     '';
   };
 

@@ -84,6 +84,7 @@ in
     surface_dim = "#011627"
     active_row_bg = "#0b253a"
     selection_bg = "#1d3b53"
+    surface1 = "#1d3b53"
 
     [theme.custom.light]
     panel_bg = "#f0f0f0"
@@ -91,6 +92,7 @@ in
     surface_dim = "#f0f0f0"
     active_row_bg = "#d3e8f8"
     selection_bg = "#c2e2f9"
+    surface1 = "#c2e2f9"
     [terminal]
     # Match the tmux split/new-window habit: open new shells where the current
     # pane is, and keep macOS login-shell PATH setup intact.

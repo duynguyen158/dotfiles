@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
   omp = pkgs.stdenv.mkDerivation {
@@ -47,12 +47,11 @@ in
     }
   '';
 
-  # Source files live outside themes/ to avoid name collision (all three share "name": "night-owl").
-  # The extension copies the right one to themes/night-owl.json at startup.
-  home.file.".omp/agent/theme-sources/night-owl-dark.json".text = ''
+  # Native dual themes under themes/ so OMP's built-in auto mode tracks
+  # Ghostty/Herdr Mode 2031 and OSC 11 appearance changes directly.
+  home.file.".omp/agent/themes/night-owl-dark.json".text = ''
     {
-      "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/modes/theme/theme-schema.json",
-      "name": "night-owl",
+      "name": "night-owl-dark",
       "vars": {
         "bg": "#011627",
         "fg": "#d6deeb",
@@ -152,14 +151,37 @@ in
         "pageBg": "#011627",
         "cardBg": "#022040",
         "infoBg": "#051c30"
+      },
+      "terminal": {
+        "background": "#011627",
+        "foreground": "#d6deeb",
+        "chrome": "#011627",
+        "widget": "#021320",
+        "ansi": [
+          "#011627",
+          "#ef5350",
+          "#22da6e",
+          "#c5e478",
+          "#82aaff",
+          "#c792ea",
+          "#21c7a8",
+          "#ffffff",
+          "#575656",
+          "#ef5350",
+          "#22da6e",
+          "#ffeb95",
+          "#82aaff",
+          "#c792ea",
+          "#7fdbca",
+          "#ffffff"
+        ]
       }
     }
   '';
 
-  home.file.".omp/agent/theme-sources/night-owl-light.json".text = ''
+  home.file.".omp/agent/themes/night-owl-light.json".text = ''
     {
-      "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/modes/theme/theme-schema.json",
-      "name": "night-owl",
+      "name": "night-owl-light",
       "vars": {
         "fg": "#403f53",
         "fgMuted": "#4b6479",
@@ -262,79 +284,66 @@ in
         "pageBg": "#f8f8ff",
         "cardBg": "#ffffff",
         "infoBg": "#eef0fa"
+      },
+      "terminal": {
+        "background": "#fbfbfb",
+        "foreground": "#403f53",
+        "chrome": "#f0f0f0",
+        "widget": "#f0f0f0",
+        "ansi": [
+          "#403f53",
+          "#de3d3b",
+          "#08916a",
+          "#e0af02",
+          "#288ed7",
+          "#d6438a",
+          "#2aa298",
+          "#93a1a1",
+          "#403f53",
+          "#de3d3b",
+          "#08916a",
+          "#daaa01",
+          "#288ed7",
+          "#d6438a",
+          "#2aa298",
+          "#93a1a1"
+        ]
       }
     }
   '';
 
-  # Startup extension: selects the current Night Owl variant and keeps OMP
-  # watching the same custom theme file for both appearance modes.
-  # The extension also reloads the live UI when dark-notify rewrites it.
-  home.file.".omp/agent/extensions/night-owl.ts".text = ''
-    import { execSync } from "node:child_process";
-    import { chmodSync, copyFileSync, mkdirSync, readFileSync, watch, writeFileSync } from "node:fs";
-    import { homedir } from "node:os";
-    import { join } from "node:path";
-
-    export default async function (pi: any) {
-      const isDark = (() => {
-        try {
-          execSync("defaults read -g AppleInterfaceStyle", { stdio: "pipe" });
-          return true;
-        } catch {
-          return false;
+  # Ensure ~/.omp/agent/config.yml uses the native dark/light Night Owl themes
+  # and remove any legacy single-file night-owl.json left by the old extension.
+  home.activation.ompNightOwlConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "$HOME/.omp/agent"
+    rm -f "$HOME/.omp/agent/themes/night-owl.json"
+    cfg="$HOME/.omp/agent/config.yml"
+    if [ -f "$cfg" ]; then
+      tmp="$(mktemp "$cfg.XXXXXX")"
+      /usr/bin/awk '
+        BEGIN { in_theme = 0; replaced = 0 }
+        /^theme:[[:space:]]*$/ {
+          print "theme:"
+          print "  dark: night-owl-dark"
+          print "  light: night-owl-light"
+          in_theme = 1
+          replaced = 1
+          next
         }
-      })();
-
-      const themesDir = join(homedir(), ".omp/agent/themes");
-      const srcDir = join(homedir(), ".omp/agent/theme-sources");
-      const src = join(srcDir, isDark ? "night-owl-dark.json" : "night-owl-light.json");
-      const dest = join(themesDir, "night-owl.json");
-
-      mkdirSync(themesDir, { recursive: true });
-      try {
-        // Keep the watched file present while replacing its valid contents.
-        copyFileSync(src, dest);
-        try { chmodSync(dest, 0o644); } catch {}
-      } catch {}
-
-      let reloadTimer: ReturnType<typeof setTimeout> | undefined;
-      let watcher: ReturnType<typeof watch> | undefined;
-      let applyTheme: (() => Promise<void>) | undefined;
-
-      pi.on("session_start", async (_event: any, ctx: any) => {
-        if (!ctx.hasUI) return;
-        applyTheme = () => ctx.ui.setTheme("night-owl").then(() => undefined);
-        await applyTheme();
-        try {
-          watcher = watch(themesDir, (_eventType, filename) => {
-            if (filename && String(filename) !== "night-owl.json") return;
-            if (reloadTimer) clearTimeout(reloadTimer);
-            reloadTimer = setTimeout(() => {
-              reloadTimer = undefined;
-              void applyTheme?.();
-            }, 150);
-          });
-        } catch {}
-      });
-
-      pi.on("session_shutdown", () => {
-        if (reloadTimer) clearTimeout(reloadTimer);
-        watcher?.close();
-        watcher = undefined;
-        applyTheme = undefined;
-      });
-
-
-      // Persist the same custom theme for both automatic appearance modes.
-      // Write after setTheme in case the UI API persists its own setting.
-      const settingsPath = join(homedir(), ".omp/agent/settings.json");
-      try {
-        let settings: Record<string, unknown> = {};
-        try { settings = JSON.parse(readFileSync(settingsPath, "utf8")); } catch {}
-        settings.theme = { dark: "night-owl", light: "night-owl" };
-        writeFileSync(settingsPath, JSON.stringify(settings, null, 4) + "\n");
-      } catch {}
-    }
+        in_theme && /^[[:space:]]+/ { next }
+        in_theme { in_theme = 0 }
+        { print }
+        END {
+          if (!replaced) {
+            print "theme:"
+            print "  dark: night-owl-dark"
+            print "  light: night-owl-light"
+          }
+        }
+      ' "$cfg" > "$tmp" && mv "$tmp" "$cfg"
+    else
+      printf 'theme:\n  dark: night-owl-dark\n  light: night-owl-light\n' > "$cfg"
+    fi
   '';
 
   # Herdr official OMP integration. This reports authoritative OMP lifecycle
