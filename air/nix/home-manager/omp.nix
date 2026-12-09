@@ -1,12 +1,12 @@
 { lib, pkgs, ... }:
 
 let
-  omp = pkgs.stdenv.mkDerivation {
+  omp = pkgs.stdenv.mkDerivation rec {
     pname = "omp";
-    version = "19.4.1";
+    version = "19.4.9";
     src = pkgs.fetchurl {
-      url = "https://github.com/can1357/oh-my-pi/releases/download/v19.4.1/omp-darwin-arm64";
-      hash = "sha256-yFOZeNPn2CiJJSsXDxYFsq0QAzFWkKjDVo0TN5WKFBM=";
+      url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-darwin-arm64";
+      hash = "sha256-7RQcECEkINVLVkjbiqZGTG5FeEvo53PKzi9ttimaJoI=";
     };
     dontUnpack = true;
     dontConfigure = true;
@@ -29,6 +29,12 @@ in
         else
           echo "💡 Create ~/.secrets/ai_providers with your API keys (e.g. OPENAI_API_KEY=sk-...) to have them automatically available to omp."
         fi
+        # OMP 19.4.x suppresses graphics in Herdr despite its native Kitty support.
+        if [[ -z "$PI_FORCE_IMAGE_PROTOCOL" && "$HERDR_ENV" == 1 && -z "$TMUX" &&
+              ( -n "$GHOSTTY_BIN_DIR" || -n "$KITTY_WINDOW_ID" ) ]]; then
+          export PI_FORCE_IMAGE_PROTOCOL=kitty
+        fi
+
         command omp "$@"
       )
     }
