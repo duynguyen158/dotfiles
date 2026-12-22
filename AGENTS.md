@@ -72,13 +72,13 @@ The `caro` macOS account is currently `duy.nguyen` (not the legacy `duynguyen`).
 
 **`homebrew.brews` / `homebrew.casks`** — for GUI apps and tools not in nixpkgs.
 
-**`~/.secrets/`** — sensitive env vars sourced by zsh. Never committed.
+**`~/.secrets/`** — sensitive env vars and internal corporate hostnames/tailnet URLs (e.g. `~/.secrets/beszel`, mode `0600`), sourced by zsh or launchd wrappers. Never committed; keep internal hostnames out of tracked dotfiles.
 
 ## Homebrew note
 
 `caro` and `air` pin Homebrew via a `brew-src` flake input to avoid a patched-brew compatibility bug. If adding a new macOS machine, copy this pattern from `air/nix/flake.nix`.
 Note that this macOS Homebrew pattern does not apply to `lab` (headless ARM Linux) or `spectre` (NixOS), which manage packages purely via Nix and Home Manager without Homebrew.
-For third-party taps on Homebrew versions with tap trust checks, remember nix-darwin's Homebrew activation runs under `sudo` and does not inherit `environment.variables`; put activation-only Homebrew env vars under `homebrew.onActivation.extraEnv`.
+For third-party taps on Homebrew versions with tap trust checks, prefer `brew trust --tap <tap>` (stored in `~/.homebrew/trust.json`) over the deprecated `HOMEBREW_NO_REQUIRE_TAP_TRUST`. Remember nix-darwin's Homebrew activation runs under `sudo` and does not inherit `environment.variables`; put activation-only Homebrew env vars under `homebrew.onActivation.extraEnv`.
 If `nixup` fails in Homebrew Bundle with `google-chrome` reporting an existing
 App under `/opt/homebrew/Caskroom`, Chrome's self-updater may have advanced
 `/Applications/Google Chrome.app` while the cask receipt stayed old. Close
