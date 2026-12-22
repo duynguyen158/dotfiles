@@ -92,6 +92,7 @@
             ];
             # CLI tools go here
             brews = [
+              "beszel-agent"
               "bun"
               "cloud-sql-proxy"
               "cormacrelf/tap/dark-notify"
