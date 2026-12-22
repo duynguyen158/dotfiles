@@ -64,7 +64,6 @@
           # List Nix packages installed in system profile. To search by name, run:
           # $ nix-env -qaP | grep wget
           # Can include both CLI tools and GUI applications
-          environment.variables.HOMEBREW_NO_REQUIRE_TAP_TRUST = "1";
 
           environment.systemPackages = [
             pkgs.cookiecutter
@@ -117,7 +116,7 @@
               "1password"
               "brave-browser"
               "claude"
-              "cursor"
+              "grok-build-app"
               "docker-desktop"
               "figma"
               "gcloud-cli"
@@ -145,7 +144,6 @@
               # Homebrew Bundle until nix-darwin/Homebrew can model tap trust
               # declaratively.
               extraEnv = {
-                HOMEBREW_NO_REQUIRE_TAP_TRUST = "1";
                 HOMEBREW_NO_ENV_HINTS = "1";
                 HOMEBREW_NO_ANALYTICS = "1";
               };
