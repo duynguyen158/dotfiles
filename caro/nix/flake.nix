@@ -116,7 +116,6 @@
               "1password"
               "brave-browser"
               "claude"
-              "grok-build-app"
               "docker-desktop"
               "figma"
               "gcloud-cli"
