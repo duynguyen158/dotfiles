@@ -57,6 +57,7 @@ Do not update unrelated flake inputs for a pinned-binary upgrade.
 
 - `.agents/skills/ide-theme-change/` — use for IDE, terminal, OMP/Pi, tmux, Neovim, Zed, and agent UI theme work.
 - `.agents/skills/session-retrospective/` — use at session wrap-up to capture durable repo-specific lessons in `AGENTS.md` or existing skills.
+- `.agents/skills/adversarial-reviewer/` — review changes for failure modes, maintainability and security. Distinguish confirmed issues from assumptions.
 
 ## Where to put things
 
@@ -73,6 +74,20 @@ The `caro` macOS account is currently `duy.nguyen` (not the legacy `duynguyen`).
 **`homebrew.brews` / `homebrew.casks`** — for GUI apps and tools not in nixpkgs.
 
 **`~/.secrets/`** — sensitive env vars and internal corporate hostnames/tailnet URLs (e.g. `~/.secrets/beszel`, mode `0600`), sourced by zsh or launchd wrappers. Never committed; keep internal hostnames out of tracked dotfiles.
+
+**Tern** — Caro trial via the official self-updating installer, outside Nix.
+`caro/tern/settings.json` is a first-run seed, not a live sync. Tern rewrites
+`~/Library/Application Support/Tern/settings.json`; quit it and back up existing
+settings before merging individual preferences and keybindings. Never copy the
+whole live file into Git. Leave theme overrides unset to inherit OMP's
+`theme.dark` and `theme.light` from `~/.omp/agent/config.yml`. Test custom keys
+in an isolated desktop window: `tern shot` and `tern serve` use defaults.
+Ctrl+D sends EOF on terminal grids and closes the pane elsewhere, including Find.
+For fresh Studio work from Tern, use `~/.dotfiles/caro/tern/tern-studio Projects/repo 'prompt'`
+after verifying the Studio checkout. Paths are absolute or relative to Studio's
+home. Omit the prompt for interactive OMP. This opens a new remote session,
+not a checkout or conversation transfer. Reattach with `tern remote attach studio 1`
+and select the printed session; don't relaunch if only the viewer failed.
 
 ## Homebrew note
 

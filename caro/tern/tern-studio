@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+if (( $# > 2 )) || [[ ${2:-} == -* ]]; then
+  echo 'Usage: tern-studio [studio-directory [prompt]]' >&2
+  exit 2
+fi
+
+# Listing wakes Studio's per-user daemon without opening a viewer.
+tern remote windows studio >/dev/null
+# Quote for Studio's zsh: SSH otherwise joins arguments as shell source.
+printf -v args ' %q' "${1:-Projects}" "${2:-}"
+ssh studio "zsh -s --$args" <<'REMOTE'
+set -eu
+export PATH="$HOME/.local/bin:$PATH"
+cd -P -- "$1"
+[[ -x "$HOME/.local/bin/omp" ]] || exit 1
+name="studio-${PWD:t}-$(uuidgen | cut -c1-8)"
+set -- "$2"
+[[ -n "$1" ]] || set --
+tern new session "$name" --window '' --cwd "$PWD" --json -- "$HOME/.local/bin/omp" "$@"
+echo "Studio: $name ($PWD)"
+REMOTE
+
+# Never repeat a successful launch if only attachment fails.
+echo 'Reconnect: tern remote attach studio 1'
+exec tern remote attach studio 1

@@ -138,10 +138,7 @@
             # Use the `mas search` command to search for the app ID
             masApps = { };
             onActivation = {
-              # Activation runs under sudo, so it does not inherit the system
-              # environment variable above. Keep third-party taps usable for
-              # Homebrew Bundle until nix-darwin/Homebrew can model tap trust
-              # declaratively.
+              # Activation runs under sudo; configure tap trust separately.
               extraEnv = {
                 HOMEBREW_NO_ENV_HINTS = "1";
                 HOMEBREW_NO_ANALYTICS = "1";
