@@ -48,6 +48,10 @@ act on it. For throwaway TUI probes use `tmux -f /dev/null -L <name>`; the norma
 config restores saved sessions. Commit a changed `flake.nix` together with its
 `flake.lock`, or `lab` re-locks on switch.
 
+A connected Herdr client starts its own server on `lab` whenever none is running;
+run `herdr machine disable <id>` before handing over to the `herdr` user service,
+then re-enable it. `lab` systemd user services start without the Nix `PATH`.
+
 ### OMP upgrades
 
 Keep the OMP release pins in `caro`, `air`, and `lab` synchronized; macOS ARM64
