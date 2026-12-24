@@ -3,10 +3,10 @@
 let
   omp = pkgs.stdenv.mkDerivation rec {
     pname = "omp";
-    version = "19.8.6";
+    version = "19.8.14";
     src = pkgs.fetchurl {
       url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-linux-arm64";
-      hash = "sha256-8QEpuxDyNiflMtBF6oMWPF5tAu1tnCV5N39DSIzC8ds=";
+      hash = "sha256-RD0pVASiA3VjU0MxDI10qh7blfgH4Qtw/yZBbaSKJDI=";
     };
     dontUnpack = true;
     dontConfigure = true;

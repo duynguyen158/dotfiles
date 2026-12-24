@@ -3,10 +3,10 @@
 let
   omp = pkgs.stdenv.mkDerivation rec {
     pname = "omp";
-    version = "19.8.6";
+    version = "19.8.14";
     src = pkgs.fetchurl {
       url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-darwin-arm64";
-      hash = "sha256-3k+iAD4zTc+C6u8JNJpiEX+w2CLk0oC3hd+nVg9S4m8=";
+      hash = "sha256-R8KvRgVouMq4kurgmOdYAESzgReP9ee/YXbhriZ53I0=";
     };
     dontUnpack = true;
     dontConfigure = true;
