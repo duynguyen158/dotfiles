@@ -42,6 +42,12 @@ On `lab`, `nixup` runs standalone `home-manager switch --flake ~/.dotfiles/lab/n
 without `sudo`; `flakeup` updates its lockfile first. There is no `lab/.config`
 directory or Stow step. See `lab/README.md` for bootstrap and backup instructions.
 
+When testing on `lab` through an SSH heredoc, give `pi -p` and `omp -p`
+`</dev/null`: they otherwise read the rest of the script as prompt input and may
+act on it. For throwaway TUI probes use `tmux -f /dev/null -L <name>`; the normal
+config restores saved sessions. Commit a changed `flake.nix` together with its
+`flake.lock`, or `lab` re-locks on switch.
+
 ### OMP upgrades
 
 Keep the OMP release pins in `caro`, `air`, and `lab` synchronized; macOS ARM64
@@ -51,6 +57,8 @@ Check `command -v omp` and its symlink target: a `~/.local/bin/omp` override can
 shadow the Home Manager package. Keep any temporary Nix override GC-rooted.
 Verify with `omp --smoke-test`, a fresh `omp skill list "$PWD" --json`, and an
 actual no-prompt TUI launch; `--version`/`--help` alone do not load bundled workers.
+`--smoke-test` must print `smoke-test: ok`: a stripped Linux binary degrades to
+bare Bun, which exits 0 and prints Bun's help.
 Do not update unrelated flake inputs for a pinned-binary upgrade.
 
 ## Agent skills
