@@ -11,6 +11,8 @@ let
     dontUnpack = true;
     dontConfigure = true;
     dontBuild = true;
+    # Stripping drops the app embedded in the Bun executable, leaving bare Bun.
+    dontStrip = true;
     nativeBuildInputs = [ pkgs.autoPatchelfHook ];
     buildInputs = [
       pkgs.stdenv.cc.cc.lib
