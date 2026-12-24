@@ -16,7 +16,7 @@ Use this when changing visual themes for editor, terminal, tmux, Neovim, Zed, OM
   - `air/nix/home-manager/tmux.nix` — tmux status/theme switching and dark-notify glue.
   - `air/nix/home-manager/nvim.nix` and local theme plugin dirs — Neovim colors.
   - `air/.config/zed/` — Zed config via stow when no Home Manager module is used.
-  - `air/nix/home-manager/herdr-app.nix` — Herdr desktop app themes and font; keep them in step with `ghostty.nix` and `herdr.nix`.
+  - `air/nix/home-manager/herdr-app.nix` — Herdr desktop app themes and font; keep them in step with `ghostty.nix` and `herdr.nix`. Check the running app with `herdr-app status` and `herdr-app shot <file.png>`.
 - Mirror `air` changes to `caro` only when the user explicitly wants both machines updated or the affected config is clearly duplicated and machine-independent.
 
 ## Required source-of-truth check

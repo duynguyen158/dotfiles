@@ -16,6 +16,9 @@ and commit message; its privacy pass is `.agents/skills/privacy/`. They are one
 gate: neither is done without the other. Do the same before reporting a change
 to tracked files or a live machine as finished.
 
+Check that `git status` is clean after committing and before pushing: rewritten
+`flake.lock` files are easily left out.
+
 ## Directory layout
 
 ```
