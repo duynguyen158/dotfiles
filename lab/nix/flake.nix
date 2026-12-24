@@ -13,9 +13,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim.url = "github:nix-community/nixvim";
-    # No nixpkgs follows: newer pi packages need helpers this lock's nixpkgs
-    # lacks, and only pi comes from here.
-    llm-agents.url = "github:numtide/llm-agents.nix";
     oh-my-tmux = {
       url = "github:gpakosz/.tmux";
       flake = false;
@@ -30,7 +27,6 @@
       herdr,
       home-manager,
       nixvim,
-      llm-agents,
       oh-my-tmux,
       ...
     }:
@@ -55,7 +51,7 @@
           ./home-manager/default.nix
         ];
         extraSpecialArgs = {
-          inherit nil llm-agents oh-my-tmux;
+          inherit nil oh-my-tmux;
         };
       };
     };

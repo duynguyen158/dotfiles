@@ -36,7 +36,7 @@ in
     set-option -ga terminal-overrides ",xterm-256color:Tc" #!important
     setw -q -g utf8 on #!important
 
-    # Pi/OMP use CSI-u modified keys, including Shift+Enter and Ctrl+Enter.
+    # OMP uses CSI-u modified keys, including Shift+Enter and Ctrl+Enter.
     set -g extended-keys on #!important
     set -g extended-keys-format csi-u #!important
 
@@ -122,21 +122,7 @@ in
         done
       fi
 
-      # Update legacy Pi theme file — Pi watches ~/.pi/agent/themes/night-owl.json.
       # OMP and Herdr 0.9.5+ track Ghostty's Mode 2031 appearance changes natively.
-      update_agent_theme() {
-        local agent_dir="$1"
-        local themes_dir="$agent_dir/themes"
-        local src_dir="$agent_dir/theme-sources"
-        local src="$src_dir/night-owl-''${mode}.json"
-        local dest="$themes_dir/night-owl.json"
-
-        [ -f "$src" ] || return 0
-        mkdir -p "$themes_dir"
-        cp "$src" "$dest" && chmod 644 "$dest" || true
-      }
-
-      update_agent_theme "$HOME/.pi/agent"
 
       # Helix has no RPC/remote-control surface for already-running sessions,
       # but Home Manager's own onChange hook for helix config/theme files

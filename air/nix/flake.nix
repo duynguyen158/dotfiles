@@ -21,10 +21,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim.url = "github:nix-community/nixvim";
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     oh-my-tmux = {
       url = "github:gpakosz/.tmux";
       flake = false;
@@ -40,7 +36,6 @@
       nil,
       home-manager,
       nixvim,
-      llm-agents,
       oh-my-tmux,
       ...
     }:
@@ -111,6 +106,7 @@
               "ghostty"
               "google-chrome"
               "google-drive"
+              "herdr-app"
               "lm-studio"
               "mullvad-vpn"
               "obsidian"
@@ -205,7 +201,7 @@
               useUserPackages = true;
               users.duynguyen = import ./home-manager/default.nix;
               sharedModules = [ nixvim.homeModules.nixvim ];
-              extraSpecialArgs = { inherit llm-agents oh-my-tmux; };
+              extraSpecialArgs = { inherit oh-my-tmux; };
             };
             users.users.duynguyen.home = "/Users/duynguyen";
             nix.settings.trusted-users = [ "duynguyen" ];

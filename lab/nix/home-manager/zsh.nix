@@ -7,6 +7,12 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
+    # Ubuntu's non-interactive shells skip Nix's profile. Commands run over SSH,
+    # and herdr-core started by them, need it.
+    envExtra = ''
+      . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+    '';
+
     initContent = ''
       # Source secrets into shell scope (guarded for fresh hosts without ~/.secrets)
       if [[ -d "$HOME/.secrets" ]]; then

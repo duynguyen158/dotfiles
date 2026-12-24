@@ -28,7 +28,7 @@ Only persist lessons that are likely to recur and are actionable, such as:
 
 - machine-specific Nix/Home Manager conventions for `air/`, `caro/`, `lab/`, or `spectre/`
 - rebuild/stow/deployment gotchas and validation commands
-- config interactions that caused surprising behavior across tmux, Ghostty, OMP/Pi, Zed, Neovim, or shell startup
+- config interactions that caused surprising behavior across tmux, Ghostty, OMP, Zed, Neovim, or shell startup
 - user-stated preferences for how dotfiles changes should be made or verified
 - cross-file update requirements that are easy to miss, especially duplicated `air`/`caro` modules
 - known-bad approaches that were tried and should not be repeated

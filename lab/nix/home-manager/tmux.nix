@@ -36,7 +36,7 @@ in
     set-option -ga terminal-overrides ",xterm-256color:Tc" #!important
     setw -q -g utf8 on #!important
 
-    # Pi/OMP use CSI-u modified keys, including Shift+Enter and Ctrl+Enter.
+    # OMP uses CSI-u modified keys, including Shift+Enter and Ctrl+Enter.
     set -g extended-keys on #!important
     set -g extended-keys-format csi-u #!important
 

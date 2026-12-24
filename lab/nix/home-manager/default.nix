@@ -6,9 +6,9 @@
     ./git.nix
     ./helix.nix
     ./herdr.nix
+    ./herdr-core.nix
     ./nvim.nix
     ./omp.nix
-    ./pi.nix
     ./tmux.nix
     ./zsh.nix
   ];

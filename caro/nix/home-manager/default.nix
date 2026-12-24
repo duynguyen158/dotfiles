@@ -11,7 +11,6 @@
     ./herdr.nix
     ./nvim.nix
     ./omp.nix
-    ./pi.nix
     ./tmux.nix
     ./zsh.nix
   ];

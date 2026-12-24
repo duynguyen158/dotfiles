@@ -64,6 +64,8 @@ To open it from another machine, run
 herdr --remote <host> --session lab
 ```
 
+The Herdr desktop and phone apps use a separate program, herdr-core, which `nixup` installs too. It starts by itself when an app connects. Sessions started in one don't show up in the other.
+
 ## How it differs from the Macs
 
 - Night Owl is always dark. There's no system appearance to follow.

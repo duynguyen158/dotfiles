@@ -9,7 +9,7 @@ Standalone Home Manager. Rebuilds need no `sudo`; there is no `.config` or stow 
 
 ## Testing over SSH
 
-- Give `pi -p` and `omp -p` `</dev/null`. Inside a heredoc they otherwise read
+- Give `omp -p` `</dev/null`. Inside a heredoc it otherwise reads
   the rest of the script as prompt input and may act on it.
 - For throwaway TUI probes use `tmux -f /dev/null -L <name>`; the normal config
   restores saved sessions.
@@ -25,6 +25,8 @@ Standalone Home Manager. Rebuilds need no `sudo`; there is no `.config` or stow 
 
 ## Herdr
 
+- `herdr-core.nix` must pin the same version as `air/nix/home-manager/herdr-app.nix`.
+  herdr-core has no service: it starts when a client connects.
 - The `herdr` user service must not restart on rebuild: restarting kills panes.
 - A connected client starts its own server whenever none is running. Run
   `herdr machine disable <id>` before handing over to the service, then

@@ -22,10 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim.url = "github:nix-community/nixvim";
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     oh-my-tmux = {
       url = "github:gpakosz/.tmux";
       flake = false;
@@ -41,7 +37,6 @@
       nil,
       home-manager,
       nixvim,
-      llm-agents,
       oh-my-tmux,
       ...
     }:
@@ -210,7 +205,7 @@
               backupFileExtension = "hm-backup";
               users."duy.nguyen" = import ./home-manager/default.nix;
               sharedModules = [ nixvim.homeModules.nixvim ];
-              extraSpecialArgs = { inherit llm-agents oh-my-tmux; };
+              extraSpecialArgs = { inherit oh-my-tmux; };
             };
             users.users."duy.nguyen".home = "/Users/duy.nguyen";
             nix.settings.trusted-users = [ "duy.nguyen" ];

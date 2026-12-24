@@ -64,7 +64,7 @@ When changing duplicated Mac modules, check both `caro/` and `air/`; mirror
 machine-independent fixes when requested or clearly applicable.
 
 Herdr is Home Manager managed in `<machine>/nix/home-manager/herdr.nix`. Source
-the Pi/OMP Herdr integrations from `pkgs.herdr.src` in `pi.nix`/`omp.nix`; do not
+the OMP Herdr integration from `pkgs.herdr.src` in `omp.nix`; do not
 run `herdr integration install`, which mutates runtime config. Mirror Herdr
 changes across both Macs unless they are machine-specific.
 
@@ -83,5 +83,5 @@ skill, never in a README.
 - `.agents/skills/lab/`: changing `lab/` or running anything on that machine.
 - `.agents/skills/macos/`: changing `caro/` or `air/`, Homebrew, Tern, vault helpers.
 - `.agents/skills/omp-upgrade/`: bumping the pinned OMP release or a broken `omp`.
-- `.agents/skills/ide-theme-change/`: IDE, terminal, OMP/Pi, tmux, Neovim, Zed and agent UI themes.
+- `.agents/skills/ide-theme-change/`: IDE, terminal, OMP, tmux, Neovim, Zed and agent UI themes.
 - `.agents/skills/session-retrospective/`: capturing durable lessons at session wrap-up.

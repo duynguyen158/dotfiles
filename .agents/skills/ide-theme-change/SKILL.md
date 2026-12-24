@@ -1,22 +1,22 @@
 ---
 name: ide-theme-change
-description: Changing, reviewing, or debugging IDE, terminal, OMP/Pi, tmux, Neovim, Zed, or agent UI themes in this dotfiles repo.
+description: Changing, reviewing, or debugging IDE, terminal, OMP, tmux, Neovim, Zed, or agent UI themes in this dotfiles repo.
 condition: User mentions colors, dark mode, light mode, Night Owl, code blocks, status lines, theme switching, or visual contrast.
 ---
 
 # IDE and agent theme change playbook
 
-Use this when changing visual themes for editor, terminal, tmux, Neovim, Zed, OMP/Pi, Claude, or other agent UI surfaces in this dotfiles repo.
+Use this when changing visual themes for editor, terminal, tmux, Neovim, Zed, OMP, Claude, or other agent UI surfaces in this dotfiles repo.
 
 ## Repository conventions
 
 - Theme config is machine-scoped. Prefer the active machine directory (`air/`, `caro/`, or `spectre/`) rather than global ad-hoc files.
 - On macOS machines, Home Manager modules are preferred for managed config:
   - `air/nix/home-manager/omp.nix` — OMP theme files and extensions.
-  - `air/nix/home-manager/pi.nix` — legacy Pi theme files and extensions.
   - `air/nix/home-manager/tmux.nix` — tmux status/theme switching and dark-notify glue.
   - `air/nix/home-manager/nvim.nix` and local theme plugin dirs — Neovim colors.
   - `air/.config/zed/` — Zed config via stow when no Home Manager module is used.
+  - `air/nix/home-manager/herdr-app.nix` — Herdr desktop app themes and font; keep them in step with `ghostty.nix` and `herdr.nix`.
 - Mirror `air` changes to `caro` only when the user explicitly wants both machines updated or the affected config is clearly duplicated and machine-independent.
 
 ## Required source-of-truth check
@@ -40,9 +40,9 @@ Map exact upstream colors where the target UI has equivalent concepts:
 
 Only derive colors when no upstream equivalent exists. In that case, derive from the closest upstream UI surface and state the mapping in the final response.
 
-## OMP/Pi theme specifics
+## OMP theme specifics
 
-OMP custom themes live under `~/.omp/agent/themes` at runtime and are generated here from Home Manager files under `.omp/agent/theme-sources`. Legacy Pi uses the same pattern under `~/.pi/agent`.
+OMP custom themes live under `~/.omp/agent/themes` at runtime and are generated here from Home Manager files under `.omp/agent/theme-sources`.
 
 OMP theme files require all current schema tokens. Validate generated JSON for:
 
@@ -68,7 +68,7 @@ Key OMP mappings:
 - `syntax*`: map from upstream token colors, not from terminal ANSI unless the target is terminal-specific.
 - `statusLine*`: map from upstream status bar and terminal ANSI colors as appropriate.
 - `dim`, `muted`, `toolOutput`, `mdLinkUrl`: check contrast. These are common sources of unreadable text.
-- For OMP/Pi light themes, Light Owl's official gray/yellow/teal token colors can be too low-contrast on `#f0f0f0`/`#f6f6f6` tool surfaces. Keep upstream Light Owl surfaces and primary hues exact, but use darker same-hue variants for small/status/syntax roles when contrast requires it.
+- For OMP light themes, Light Owl's official gray/yellow/teal token colors can be too low-contrast on `#f0f0f0`/`#f6f6f6` tool surfaces. Keep upstream Light Owl surfaces and primary hues exact, but use darker same-hue variants for small/status/syntax roles when contrast requires it.
 
 ## Dark/light switching
 
@@ -77,15 +77,9 @@ When a theme switches with macOS appearance:
 1. Check the startup extension that selects the initial theme.
 2. Check any `dark-notify`/tmux script that hot-updates running sessions.
 3. Ensure the runtime theme directory exists before copying into it.
-4. Update every active agent runtime that the repo manages (`~/.omp/agent` and legacy `~/.pi/agent` if both are configured).
-5. Prefer overwriting the watched theme file in place with valid JSON. If deleting first, ensure a failed copy cannot leave the theme missing.
+4. Prefer overwriting a watched theme file in place with valid JSON. If deleting first, ensure a failed copy cannot leave the theme missing.
 
-For this repo, `tmux-night-owl` should update both:
-
-```sh
-$HOME/.pi/agent/themes/night-owl.json
-$HOME/.omp/agent/themes/night-owl.json
-```
+OMP tracks the terminal's appearance itself, so `tmux-night-owl` does not touch its themes.
 
 OMP v17 stores appearance mappings as `settings.theme.dark` and
 `settings.theme.light`. When `dark-notify` swaps one watched
@@ -114,9 +108,9 @@ theme. A factory-level optional `pi.ui?.setTheme(...)` silently does nothing.
 
 ## Known limits and failed approaches
 
-- OMP/Pi output already emitted into terminal/tmux history with truecolor background attributes cannot be reliably recolored later by changing the active theme. Treat historical scrollback as immutable unless the runtime itself reprints it.
-- Do not make OMP/Pi message or tool backgrounds transparent as a default workaround for scrollback mismatch; the user found the solid backgrounds more legible.
-- Do not retry the tmux `pane-colours[]`/numeric palette-slot workaround for OMP/Pi scrollback without a fresh source-level reproducer. It was tested and did not fix the user's real session behavior.
+- OMP output already emitted into terminal/tmux history with truecolor background attributes cannot be reliably recolored later by changing the active theme. Treat historical scrollback as immutable unless the runtime itself reprints it.
+- Do not make OMP message or tool backgrounds transparent as a default workaround for scrollback mismatch; the user found the solid backgrounds more legible.
+- Do not retry the tmux `pane-colours[]`/numeric palette-slot workaround for OMP scrollback without a fresh source-level reproducer. It was tested and did not fix the user's real session behavior.
 
 ## Contrast and readability checks
 
@@ -140,7 +134,7 @@ nix eval .#darwinConfigurations.<machine>.config.system.stateVersion
 nix build .#darwinConfigurations.<machine>.system --no-link
 ```
 
-For generated OMP/Pi themes, evaluate the Home Manager `home.file` text for the dark and light JSON files and parse it. Confirm required keys, extras, and references.
+For generated OMP themes, evaluate the Home Manager `home.file` text for the dark and light JSON files and parse it. Confirm required keys, extras, and references.
 
 For live switching fixes, verify the generated script contains the expected runtime targets and creates missing theme directories.
 

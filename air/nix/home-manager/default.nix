@@ -8,9 +8,9 @@
     ./git.nix
     ./helix.nix
     ./herdr.nix
+    ./herdr-app.nix
     ./nvim.nix
     ./omp.nix
-    ./pi.nix
     ./tmux.nix
     ./zsh.nix
   ];
