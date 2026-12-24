@@ -26,7 +26,7 @@ Trigger phrases include, but are not limited to:
 
 Only persist lessons that are likely to recur and are actionable, such as:
 
-- machine-specific Nix/Home Manager conventions for `air/`, `caro/`, or `spectre/`
+- machine-specific Nix/Home Manager conventions for `air/`, `caro/`, `lab/`, or `spectre/`
 - rebuild/stow/deployment gotchas and validation commands
 - config interactions that caused surprising behavior across tmux, Ghostty, OMP/Pi, Zed, Neovim, or shell startup
 - user-stated preferences for how dotfiles changes should be made or verified
@@ -37,6 +37,7 @@ Do **not** persist:
 
 - one-off task details with no future value
 - secrets, credentials, tokens, host-private values, or contents of `~/.secrets/`
+- anything the `privacy` skill keeps out of the repo
 - generic coding advice
 - noisy chronological summaries
 - instructions already clearly covered elsewhere
@@ -65,12 +66,12 @@ Be aggressive about consolidation. Do not let the repo grow a large collection o
    - consolidate/refactor skills
    - create a new skill, only if justified
 4. Make small, targeted edits.
-5. Summarize what changed and why.
-6. If no update was warranted, say so briefly.
+5. Run `adversarial-reviewer`, including its privacy pass, on what you wrote.
+6. Summarize what changed and why.
+7. If no update was warranted, say so briefly.
 
-## Current repo guidance patterns
+## Where lessons go
 
-- `ide-theme-change`: IDE, terminal, OMP/Pi, tmux, Neovim, Zed, and agent UI theme work.
-- `session-retrospective`: end-of-session self-improvement and durable guidance capture.
-
-If a future lesson belongs in `ide-theme-change`, update that skill rather than creating another theme-related skill.
+`AGENTS.md` lists the skills and when each applies. Put a lesson in the skill that
+owns the area (`lab`, `macos`, `omp-upgrade`, `ide-theme-change`, `privacy`)
+rather than in `AGENTS.md` or a new skill.

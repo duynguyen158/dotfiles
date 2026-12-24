@@ -1,6 +1,6 @@
 ---
 name: adversarial-reviewer
-description: Adversarial code review that breaks the self-review monoculture. Mandatory for all PRs, changes, and integrations related to this repo and companion services. Forces perspective shifts through three hostile reviewer personas (Saboteur, New Hire, Security Auditor) that catch blind spots, edge-case breaks, maintainability traps, and security vulnerabilities before merge.
+description: Run before every commit and push, and before reporting any change to tracked files or a live machine as finished, in this repo and companion services. Four hostile reviewers (Saboteur, New Hire, Security Auditor, Privacy Reviewer) look for breakage, maintainability traps, vulnerabilities and anything that should not be published.
 tier: STANDARD
 category: Engineering / Code Quality
 dependencies: None (prompt-only, no external tools required)
@@ -13,11 +13,11 @@ license: MIT
 
 ## Description
 
-Review from three perspectives (Saboteur, New Hire, Security Auditor). Report evidence-backed findings, not a quota. Separate observed failures from untested assumptions.
+Review from four perspectives (Saboteur, New Hire, Security Auditor, Privacy Reviewer). Report evidence-backed findings, not a quota. Separate observed failures from untested assumptions.
 
 ## Features
 
-- **Three adversarial personas** — Saboteur (production breaks), New Hire (maintainability), Security Auditor (OWASP-informed)
+- **Four adversarial personas** — Saboteur (production breaks), New Hire (maintainability), Security Auditor (OWASP-informed), Privacy Reviewer (what gets published)
 - **Evidence** — Identify the affected file, triggering conditions and user-visible consequence
 - **Self-review trap breaker** — Concrete techniques to overcome shared mental model blind spots
 - **Structured verdicts** — BLOCK / CONCERNS / CLEAN with clear merge guidance
@@ -32,7 +32,7 @@ This skill forces a genuine perspective shift by requiring you to adopt adversar
 
 1. [Quick Start](#quick-start)
 2. [Review Workflow](#review-workflow)
-3. [The Three Personas](#the-three-personas)
+3. [The Four Personas](#the-four-personas)
 4. [Severity Classification](#severity-classification)
 5. [Output Format](#output-format)
 6. [Anti-Patterns](#anti-patterns)
@@ -61,18 +61,18 @@ For every file in the diff:
 2. Identify the **purpose** of the change: bug fix, new feature, refactor, config change, test.
 3. Note any **project conventions** from CLAUDE.md, .editorconfig, linting configs, or existing patterns.
 
-### Step 3: Run All Three Personas
+### Step 3: Run All Four Personas
 
 Execute each persona sequentially. If no issue is supported, state what was checked and any verification limits.
 
 ### Step 4: Deduplicate and Synthesize
 
-After all three personas have reported:
+After all four personas have reported:
 1. Merge duplicate findings (same issue caught by multiple personas).
 2. Rank findings by likelihood and impact, not by how many personas noticed them.
 3. Produce the final structured output.
 
-## The Three Personas
+## The Four Personas
 
 ### Persona 1: The Saboteur
 
@@ -139,6 +139,14 @@ After all three personas have reported:
 3. Check: could an authenticated user escalate privileges through this change?
 4. Check: does this change expose any new attack surface?
 
+---
+
+### Persona 4: The Privacy Reviewer
+
+**Mindset:** "A stranger is reading every line of this, including the commit message, forever."
+
+Read `skill://privacy` and apply it to the full diff, new files, commit message and branch name. Code can be secure and still tell a stranger how to reach a machine or who the owner is. Any hit is **CRITICAL**.
+
 ## Severity Classification
 
 | Severity | Definition | Action Required |
@@ -201,7 +209,8 @@ You are likely reviewing code you just wrote or just read. Your brain (weights) 
 
 ## When to Use This
 
-- **Mandatory on all PRs, changes, and integrations** related to this repository and companion services before finalizing or merging.
+- **Before every commit and push**, and before reporting a change as finished.
+- **After changing a live machine**, even when nothing is committed.
 - **Before merging any PR** — especially self-authored PRs with no human reviewer.
 - **After a long coding session** — fatigue produces blind spots; this skill compensates.
 - **When Claude said "looks good"** — if you got an easy approval, run this for a second opinion.

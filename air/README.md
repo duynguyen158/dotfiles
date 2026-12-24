@@ -1,8 +1,4 @@
-# dotfiles
-
-## Setup
-
-This configuration uses Nix with nix-darwin and home-manager to manage macOS system configuration and dotfiles.
+# air
 
 ## Update system after changes
 
@@ -12,41 +8,41 @@ This configuration uses Nix with nix-darwin and home-manager to manage macOS sys
 nixup
 ```
 
-to update flake inputs and sync Nix packages and configs.
-
-If the `nixup` alias is not available yet, or `darwin-rebuild` is not installed or on your `PATH`, run nix-darwin through Nix instead. This is the documented nix-darwin bootstrap path; it only requires a working Nix installation:
+to sync Nix packages and configs. On this machine `nixup` also updates the flake inputs. To rebuild without updating them, run
 
 ```zsh
-cd nix
-nix --extra-experimental-features "nix-command flakes" flake update
-sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/master#darwin-rebuild -- switch --flake .#air
+cd ~/.dotfiles/air/nix
+sudo darwin-rebuild switch --flake .#air
 ```
 
 2. Run
 
 ```zsh
-cd .. # Go back to top level directory
+cd ~/.dotfiles/air
 stow -d .config -t ~/.config .
 ```
 
-to sync .config dotfiles.
+to sync `.config` dotfiles.
+
+## Set up a new machine
+
+Install Nix, then run
+
+```zsh
+cd ~/.dotfiles/air/nix
+sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/master#darwin-rebuild -- switch --flake .#air
+```
+
+`nixup` works after that. Don't forget the `stow` step above.
 
 ## Troubleshooting
 
-### Updating Homebrew version for new macOS versions
+### `unknown or unsupported macOS version`
 
-If you encounter errors like `unknown or unsupported macOS version` when running `darwin-rebuild`, you may need to update nixpkgs to get a newer Homebrew version:
-
-1. If available, run:
+Homebrew is too old for your macOS. Update the flake inputs and rebuild:
 
 ```zsh
-nixup
-```
-
-2. If the `nixup` alias is not available yet, update flake inputs and rebuild manually. If `darwin-rebuild` is unavailable, use the nix-darwin runner:
-
-```zsh
-cd nix
-nix --extra-experimental-features "nix-command flakes" flake update
-sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin/master#darwin-rebuild -- switch --flake .#air
+cd ~/.dotfiles/air/nix
+nix flake update
+sudo darwin-rebuild switch --flake .#air
 ```
