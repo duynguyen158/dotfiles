@@ -13,10 +13,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim.url = "github:nix-community/nixvim";
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No nixpkgs follows: newer pi packages need helpers this lock's nixpkgs
+    # lacks, and only pi comes from here.
+    llm-agents.url = "github:numtide/llm-agents.nix";
     oh-my-tmux = {
       url = "github:gpakosz/.tmux";
       flake = false;
