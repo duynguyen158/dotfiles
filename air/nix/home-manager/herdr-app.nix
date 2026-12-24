@@ -165,6 +165,10 @@ in
     sync
   ];
 
+  # The app copies macOS font smoothing, which makes strokes heavier than in
+  # Ghostty (font-thicken off). Read when the app starts.
+  targets.darwin.defaults."dev.herdr.app".AppleFontSmoothing = 0;
+
   # Match the TUI's scrollback budget (the default is 5 MB).
   xdg.configFile."herdr-core/config.toml".text = ''
     history_mb = 50
