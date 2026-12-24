@@ -101,6 +101,7 @@
             # GUI apps go here
             casks = [
               "1password"
+              "1password-cli"
               "actual"
               "block-goose"
               "brave-browser"
