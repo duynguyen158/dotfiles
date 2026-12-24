@@ -40,6 +40,10 @@ in
     }
   '';
 
+  home.file.".omp/agent/mcp.json".text = builtins.toJSON {
+    mcpServers."1password".command = "1password-mcp";
+  };
+
   # Native dual themes under themes/ so OMP's built-in auto mode tracks
   # Ghostty/Herdr Mode 2031 and OSC 11 appearance changes directly.
   home.file.".omp/agent/themes/night-owl-dark.json".text = ''
