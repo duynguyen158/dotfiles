@@ -1,8 +1,30 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   home.packages = [ pkgs.herdr ];
   home.file.".local/bin/herdr".source = "${pkgs.herdr}/bin/herdr";
+
+  systemd.user.services.herdr = {
+    Unit = {
+      Description = "Herdr server (lab session)";
+      # Restarting kills every pane, so a rebuild must leave the running server alone.
+      X-SwitchMethod = "keep-old";
+    };
+    Service = {
+      # systemd starts with no Nix PATH; zsh reads .zshenv and the Nix script adds the profiles.
+      ExecStart = "/usr/bin/zsh -c '. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh; exec %h/.local/bin/herdr --session lab server'";
+      Restart = "on-failure";
+      # A client that connects first starts its own server; keep retrying until
+      # it exits, without flooding the journal.
+      RestartSec = 30;
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
+  # Without lingering, user services wait for the first login after boot.
+  home.activation.herdrLinger = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run /usr/bin/loginctl enable-linger
+  '';
 
   xdg.configFile."herdr/config.toml".text = ''
     # Managed by ~/.dotfiles/lab/nix/home-manager/herdr.nix.

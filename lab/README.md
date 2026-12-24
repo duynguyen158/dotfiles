@@ -72,6 +72,10 @@ Inside `~/.dotfiles/lab/nix`:
 
 ## Remote Herdr & Session Management
 
+The `herdr` user service starts the `lab` session's server at boot (activation
+enables lingering). Rebuilds never restart it; after a Herdr upgrade, run
+`systemctl --user restart herdr` on Lab when you can afford to lose its panes.
+
 To interact with Lab from your local workstation:
 - Open the remote Herdr TUI session:
   ```bash
