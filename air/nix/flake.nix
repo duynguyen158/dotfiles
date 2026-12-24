@@ -131,7 +131,8 @@
                 HOMEBREW_NO_ENV_HINTS = "1";
                 HOMEBREW_NO_ANALYTICS = "1";
               };
-              autoUpdate = true;
+              # brew-src is pinned by nix-homebrew; `brew update` hits "update-report should not be called directly!"
+              autoUpdate = false;
               # Make sure only packages specified in this configuration are installed
               cleanup = "uninstall";
               extraFlags = [ "--force" ];
