@@ -51,6 +51,7 @@ config restores saved sessions. Commit a changed `flake.nix` together with its
 A connected Herdr client starts its own server on `lab` whenever none is running;
 run `herdr machine disable <id>` before handing over to the `herdr` user service,
 then re-enable it. `lab` systemd user services start without the Nix `PATH`.
+`ssh lab` goes over Tailscale; see `lab/README.md`.
 
 ### OMP upgrades
 

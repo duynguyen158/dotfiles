@@ -70,6 +70,22 @@ Inside `~/.dotfiles/lab/nix`:
   - A matching host-local key loaded in `ssh-agent` on Lab.
   - Private keys should **never** be copied unencrypted or committed to the repository.
 
+## Tailscale
+
+SSH reaches Lab over Tailscale (regular OpenSSH, not Tailscale SSH). The daemon
+is installed system-wide from Tailscale's apt repository, outside Home Manager:
+
+1. Install per [Tailscale's Linux instructions](https://tailscale.com/download/linux), then:
+   ```bash
+   sudo tailscale set --auto-update
+   sudo tailscale up --accept-dns=false
+   ```
+2. Disable key expiry for Lab in the admin console.
+3. Point `Host lab` in the client's `~/.ssh/config` at Lab's Tailscale address.
+   Keep that address out of Git.
+
+Air installs the client through the `tailscale-app` cask.
+
 ## Remote Herdr & Session Management
 
 The `herdr` user service starts the `lab` session's server at boot (activation

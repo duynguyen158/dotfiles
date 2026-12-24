@@ -117,6 +117,7 @@
               "signal"
               "slack"
               "stats"
+              "tailscale-app"
               "viber"
               "whatsapp"
               "zalo"
