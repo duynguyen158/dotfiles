@@ -24,6 +24,10 @@ stow -d .config -t ~/.config .
 
 to sync `.config` dotfiles.
 
+## Sleep
+
+This Mac doesn't go to sleep while it's plugged in with the lid open. The screen still turns off, and on battery nothing changes.
+
 ## Herdr app
 
 `nixup` installs the Herdr app and herdr-core, set up to look and act like Ghostty with Herdr. With the app open, run

@@ -167,6 +167,11 @@
               /opt/homebrew/bin/brew trust cormacrelf/tap 2>/dev/null || true
             '';
 
+            # Stay awake on the charger; `-c` leaves battery settings alone.
+            activationScripts.postActivation.text = ''
+              /usr/bin/pmset -c sleep 0
+            '';
+
             defaults = {
               finder = {
                 # Show hidden files (including dotfiles) by default
