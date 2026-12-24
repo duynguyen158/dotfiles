@@ -32,7 +32,8 @@
       pkgs.git
       pkgs.home-manager
       pkgs.nixd
-      pkgs.openssh
+      # Ubuntu's /etc/ssh/ssh_config uses GSSAPI options that plain openssh rejects.
+      pkgs.openssh_gssapi
       pkgs.pure-prompt
       pkgs.stow
       pkgs.vim

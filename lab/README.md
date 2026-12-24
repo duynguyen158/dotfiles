@@ -57,9 +57,9 @@ Inside `~/.dotfiles/lab/nix`:
 
 - **Headless Linux**: No macOS-specific hooks (`defaults read AppleInterfaceStyle`, `pbcopy`, etc.), fonts, Homebrew, or GUI applications (Ghostty, Zed, etc.).
 - **Terminal & Dev Tools**: Includes Git, Neovim (via NixVim), Helix, Tmux (with `oh-my-tmux`), Zsh, Direnv, Herdr, OMP, and Pi.
-- **Base CLI Packages**: Bundles `curl`, `git`, `home-manager`, `nixd`, `openssh`, `pure-prompt`, `stow`, `vim`, `nil`, `cookiecutter`, `duckdb`, `gh`, `mcfly`, `uv`, and `nodejs`.
+- **Base CLI Packages**: Bundles `curl`, `git`, `home-manager`, `nixd`, `openssh_gssapi`, `pure-prompt`, `stow`, `vim`, `nil`, `cookiecutter`, `duckdb`, `gh`, `mcfly`, `uv`, and `nodejs`.
 - **Headless editing**: LaTeX compilation remains available, but VimTeX PDF viewing and its X11 helper are disabled. Night Owl defaults to dark without macOS appearance watchers.
-- **Herdr compatibility**: Lab pins upstream Herdr 0.9.3 separately from Air's older nixpkgs package. Home Manager manages `~/.local/bin/herdr` as a symlink to that package, replacing the bootstrap binary with a `*.pre-lab` backup during first activation. Builds compile Herdr from source; they do not restart the live server.
+- **Herdr compatibility**: Lab pins upstream Herdr 0.9.5 in its flake, independently of the macOS nixpkgs package. Home Manager manages `~/.local/bin/herdr` as a symlink to that package, replacing the bootstrap binary with a `*.pre-lab` backup during first activation. Builds compile Herdr from source; they do not restart the live server.
 - **No HTTPS-to-SSH Git rewrite**: Omitted the `url."git@github.com:".insteadOf` rule so cloning and fetching public repositories over HTTPS works immediately without needing GitHub SSH keys preconfigured on Lab.
 
 ## Credentials & Host-Local Setup
