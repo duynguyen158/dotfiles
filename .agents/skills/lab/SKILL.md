@@ -3,9 +3,10 @@ name: lab
 description: Use when changing lab/ or running commands, rebuilds, services or tests on the lab machine.
 ---
 
-# lab
+# Rebuild lab as the regular user
 
-Standalone Home Manager. Rebuilds need no `sudo`; there is no `.config` or stow step.
+Home Manager runs on its own here. Skip `sudo` and stow. Unlike the Macs,
+lab has no `.config` tree to link.
 
 ## Testing over SSH
 

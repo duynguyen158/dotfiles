@@ -11,8 +11,16 @@
     ./herdr.nix
     ./nvim.nix
     ./omp.nix
+    ../../../shared/home-manager/skills.nix
     ./tmux.nix
     ./zsh.nix
+  ];
+
+  omp.skillCollections = [
+    "core"
+    "workflow"
+    "operations"
+    "research"
   ];
 
   home = {

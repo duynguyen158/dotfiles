@@ -3,7 +3,12 @@ name: omp-upgrade
 description: Use when bumping the pinned OMP release or debugging an omp that broke after a rebuild.
 ---
 
-# OMP upgrades
+# Which copy of OMP did you upgrade?
+
+“I rebuilt the machine” and “I’m running the new release” are different
+claims. Check which executable your shell picks before you blame the build.
+
+## Update the three machines together
 
 - Keep the release pins in `caro`, `air` and `lab` in sync. macOS ARM64 and Linux
   ARM64 use different release assets and hashes.

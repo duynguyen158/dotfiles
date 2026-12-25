@@ -3,12 +3,16 @@ name: macos
 description: Use when changing caro/ or air/, rebuilding a Mac, fixing Homebrew, configuring Tern, or editing the Obsidian vault shell helpers.
 ---
 
-# Macs
+# Rebuild a Mac without updating its inputs
 
-## Rebuilding
+On `caro`, use `nixup`. On `air`, that same command updates the inputs first.
+To keep the versions in the lockfile, run this from `air/nix`:
 
-`air`'s `nixup` also runs `nix flake update`. For a locked rebuild run
-`sudo darwin-rebuild switch --flake .#air` from `air/nix`.
+```sh
+sudo darwin-rebuild switch --flake .#air
+```
+
+## Rename an account
 
 On a `caro` account rename, keep `system.primaryUser`, the Home Manager and
 nix-darwin user keys, the home path, `nix.settings.trusted-users` and

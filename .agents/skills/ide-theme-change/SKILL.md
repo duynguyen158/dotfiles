@@ -4,9 +4,12 @@ description: Changing, reviewing, or debugging IDE, terminal, OMP, tmux, Neovim,
 condition: User mentions colors, dark mode, light mode, Night Owl, code blocks, status lines, theme switching, or visual contrast.
 ---
 
-# IDE and agent theme change playbook
+# Find the layer that paints the wrong color
 
-Use this when changing visual themes for editor, terminal, tmux, Neovim, Zed, OMP, Claude, or other agent UI surfaces in this dotfiles repo.
+If text looks right in a plain terminal but disappears inside tmux, compare
+the same text in both places before changing the palette. If only the editor
+selection disappears, start with the editor’s selection colors. Check the
+result where the reader saw the problem, in both light and dark modes.
 
 ## Repository conventions
 

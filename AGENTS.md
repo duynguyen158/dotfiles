@@ -79,6 +79,20 @@ Numbered steps, a command block, then what it does. Headings named after the
 task. Only what someone needs to do the task. Agent guidance goes here or in a
 skill, never in a README.
 
+## Shared OMP skills
+
+`shared/skills/` is a public library, not guidance for this checkout. Keep
+project rules in `.agents/skills/`. Each shared skill has one instruction-only
+`SKILL.md` with a matching `name` and a specific `description`. Put it under
+`shared/skills/<collection>/<name>/` with a name unique across collections.
+Check discovery outside a repo and alongside project
+skills. Don't depend on same-name skills merging or on contributors having
+user skills installed.
+
+Promote a lesson only when it applies across independent projects or reflects
+an explicit general preference. Propose changes to the source, not installed
+copies. Keep local policy, private examples and one-off history out.
+
 ## Agent skills
 
 - `.agents/skills/adversarial-reviewer/`: before every commit, push or finished change.
