@@ -11,6 +11,7 @@
     ./herdr-app.nix
     ./nvim.nix
     ./omp.nix
+    ../../../shared/home-manager/skills.nix
     ./tmux.nix
     ./zsh.nix
   ];

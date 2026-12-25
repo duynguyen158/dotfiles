@@ -1,0 +1,30 @@
+{
+  "core": [
+    "change-review",
+    "commit-changes",
+    "coordinate-work",
+    "cross-repo-changes",
+    "interface-review",
+    "module-design",
+    "pr-authoring",
+    "product-decisions",
+    "verify-behavior",
+    "write-clearly"
+  ],
+  "workflow": [
+    "capture-lessons",
+    "github-cli-workflow",
+    "issue-triage",
+    "verify-sdk"
+  ],
+  "operations": [
+    "dagster-automation",
+    "mcp-transport",
+    "terraform-plan",
+    "trace-pipeline"
+  ],
+  "research": [
+    "claim-review",
+    "evidence-ledger"
+  ]
+}
