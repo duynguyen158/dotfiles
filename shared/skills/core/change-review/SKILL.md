@@ -1,81 +1,74 @@
 ---
 name: change-review
-description: Reviews a proposed diff or publication candidate for behavioral regressions, maintainability and unintended disclosure.
+description: Reviews a diff before publication or approval. Use for code, configuration, instructions and changes to a pull request’s base or head.
 ---
 
-# Review the change a reader will receive
+# Review what could go wrong for the reader or user
 
-Write down the expected behavior and what must stay true before studying the
-solution. Identify the actual comparison base and candidate. Include relevant
-new files in a local review. If the comparison is empty, say so instead of
-quietly reviewing the last commit.
+> **Blocker, `export.py:84`.** The exporter marks the job complete before it
+> closes the file. If the disk fills on close, the reader gets a partial file
+> and the next run skips it. Close the file before you record success. Test
+> a failed close followed by a retry.
 
-## Try to disprove the change
+That’s a finding someone can act on. “Check error handling” leaves the author
+to discover the problem a second time.
 
-1. Follow a changed behavior from its caller to the visible effect. Check empty
-   input, repeated actions, a failure halfway through and retry after success
-   but before acknowledgement. Look for lost work or a false success message.
-2. Start from the documented entry point as a new maintainer. Find the owner
-   of the rule and the test that would fail if it broke. Follow prose examples
-   literally. Flag hidden prerequisites and two sources of truth.
-3. Trace what crosses each boundary. Check what the caller is allowed to do,
-   what gets stored and what a different audience can see in logs, examples,
-   screenshots, links and history. Keep sensitive evidence out of the report.
+## Agree on what you’re reviewing
 
-Follow the project's required review process. Give independent reviewers the
-same revisions and intended outcome, not a conclusion to confirm. An author
-rereading the work is not independent review or a platform approval.
+Write down what should change and what must still work. If you wrote the
+code, do this before you reread it. Then follow a real caller through the
+change. Read enough of the surrounding code, tests and instructions to know
+what they promise.
 
-## Decide
+For a local review, include staged, unstaged and relevant new files. For a
+pull request, record the base and head revisions and review the changes since
+their merge base. If there’s nothing to review, say so. Don’t substitute a
+previous commit.
 
-Lead with blockers. For each finding give the location, triggering condition,
-consequence and proposed fix. Merge duplicates and rank by impact, not votes.
-If nothing failed, identify the strongest assumption checked and any gaps.
-Don't manufacture findings or silently approve an unresolved risk.
+## Give each reviewer a different question
 
-Recheck the affected behavior after fixes. If the base or candidate changes,
-review the new comparison before relying on the verdict.
+Follow the project’s rules first. For substantial agent-authored changes,
+finish the prose edit, then give three independent reviewers the same fixed
+comparison. If the changes aren’t committed, use a snapshot that includes
+new files. Run the reviews in parallel when allowed.
 
-## Gate substantial agent-authored changes
+Share the intended behavior, project constraints and sanitized check results.
+Keep your own verdict to yourself. Ask reviewers to read only, without editing,
+delegating, posting comments or approving the pull request.
 
-Before publication, freeze the base and head revisions. For pending edits use
-an immutable patch including new files. Review the merge-base comparison for
-a PR, not the difference between two branch tips. Finish prose edits first.
+1. **Saboteur: What if the work stops halfway?** Trace a bad input, two
+   simultaneous attempts and a retry after success but before confirmation.
+   Who loses work? Who sees a success message too early?
+2. **New hire: Could I use this tomorrow?** Follow the instructions from a
+   clean checkout. Identify the first assumption the author forgot to mention.
+   Find the test that would catch a broken promise, not just a renamed function.
+3. **Security auditor: Who can see or change this?** Follow a sensitive value
+   through storage, logs and the final response. Check which actor authorizes
+   each step and whether the change gives anyone more access than they need.
 
-When delegation is available and permitted, run three independent read-only
-reviews in parallel. Give each the same comparison, expected behavior, project
-rules and sanitized check results. Withhold the author's conclusions and other
-reviews. Reviewers don't edit, delegate, post comments or approve the PR.
+Ask for a concrete finding or the strongest assumption each reviewer checked
+and how. Never set a quota. If you can only review your own work, say so.
+Self-review doesn’t satisfy a requirement for independent review.
 
-| Reviewer | Required exercise |
-| --- | --- |
-| Saboteur | Interrupt a state transition on paper. Trace the next attempt, including duplicated effects and misleading success. |
-| New Hire | Follow the documented happy path from a clean checkout. Identify the first unstated dependency and the regression check. |
-| Security Auditor | Follow one sensitive value from input to storage, diagnostics and output. Check who can read it at each step. |
+Read the whole change once for the intended audience. Check examples, links,
+images, file names, branch and commit message for private details. For prose
+alone, follow the instructions literally and check claims against the source.
 
-Require each reviewer to return a finding or the strongest assumption tested
-and the evidence for it. Do a separate privacy pass over the public text,
-file names, examples, branch and commit message. For prose alone, follow the
-instructions literally and check the audience instead of inventing runtime
-failure cases. Project gates still apply.
+## Give a verdict
 
-Use this report format:
+Lead with scope and verdict. Combine duplicate findings. Order them by harm
+and likelihood, not by how many people spotted them. Distinguish a failure you
+observed from one you traced in the code.
 
-    Scope: base, head, intended behavior
-    Verdict: BLOCK | CONCERNS | CLEAN
-    Findings: file:line — trigger, violated contract, consequence, fix
-    Evidence: checks run, assumptions tested, gaps
+- **BLOCK:** A required fix or mandatory review is missing. Stop publication.
+- **CONCERNS:** A material risk remains. Fix it or record who accepted the
+  specific risk and why. Nobody can waive privacy or access rules this way.
+- **CLEAN:** No blockers or unresolved concerns. Label optional changes as such.
 
-- BLOCK for a required fix or missing mandatory review. Stop publication.
-- CONCERNS for material unresolved risk. Fix it or record who accepted what
-  risk and why. Acceptance cannot waive privacy or access rules.
-- CLEAN when only optional improvements remain.
+A useful clean review might end: “I checked that a retry produces only one
+file. I couldn’t simulate a full disk.” Say what you didn’t test without
+turning every untested possibility into a defect.
 
-For example, “retry might fail” is not a finding. “The receipt is written
-before the file closes. A failed close leaves the retry skipping an incomplete
-file. Write the receipt after close and test that failure” is actionable.
-
-If independent review isn't possible, disclose the limitation. Never label a
-self-review independent. Recheck both revisions immediately before publishing.
-If either moved, rerun the gate on the new comparison. A title-only edit needs
-another prose check, not a new runtime review.
+After a fix, rerun the affected checks. Recheck both revisions just before
+publication. If either moved, repeat the review on the new comparison. If only
+the title changed, check the wording and audience again.

@@ -1,32 +1,42 @@
 ---
 name: trace-pipeline
-description: Traces missing, stale, duplicate or incorrect pipeline output to the first stage that diverged.
+description: Finds the first point where a data pipeline loses, duplicates, delays or changes a record.
 ---
 
-# Follow one record through the pipeline
+# Follow the missing record
 
-Identify the expected output, environment, time window, run and producing
-revision. Compare a failing example with a nearby success. Use bounded,
-read-only inspection and safe identifiers rather than printing raw records.
+Tuesday’s report says the store sold nothing. Did nobody buy anything, or did
+an empty file stand in for a failed download?
 
-## Locate the first difference
+Choose one record you expected to see and a nearby one that arrived. Identify
+the environment, run, time window and revision that produced the report. Keep
+queries narrow and read-only. Compare safe identifiers and counts without
+printing private records. If no run started, check the schedule first.
 
-1. Did the source contain the record at the cutoff? Check event time against
-   arrival time, pagination and whether the final page was consumed.
-2. Did it land? Compare raw counts, schema and timestamps. An empty input and
-   a failed fetch that returned an empty result need different fixes.
-3. Was it eligible? Follow parsing, null handling, filters and deduplication.
-   Compare the actual key before and after normalization.
-4. Was it transformed once? Inspect batch edges, retries, partial writes and
-   checkpoint order. A checkpoint ahead of a write can lose data. The reverse
-   can duplicate it.
-5. Did the aggregation include the right windows? Check late data, missing
-   upstream slices and joins that multiply or drop rows.
-6. Compare the final artifact with the delivery receipt. A correct file can
-   still be stale at the reader. If no stage ran, inspect scheduling first.
+## Find the last place the record was right
 
-Record the last known good boundary and the first unexpected result. Test the
-explanation on the smallest safe example. A replay can overwrite newer data
-or repeat an external delivery. Before an authorized repair, bound the affected
-range, check repeatability and isolate outbound effects. Verify the repaired
-output and that neighboring data stayed intact.
+1. **At the source.** Did the record exist by the cutoff? An order placed at
+   11:58 p.m. may not have arrived until 12:03 a.m. Check which clock the
+   report uses. Confirm the reader fetched the last page.
+2. **On arrival.** Compare source and landing counts, schema and timestamps.
+   Look at the fetch result before you interpret an empty table as zero sales.
+3. **At the filter.** Follow parsing, missing fields and eligibility rules.
+   Compare the key before and after cleanup. If `0012` and `12` became the
+   same key, did the pipeline discard a real order as a duplicate?
+4. **At the write.** Check the edges of a batch and the order of the write
+   and checkpoint. If the worker saved its place before writing the order,
+   a retry can skip it. If it wrote first, the retry can count it twice.
+5. **In the total.** Check late arrivals, missing time windows and joins. Count
+   distinct order IDs as well as rows. A join can repeat one order for every
+   item in the basket.
+6. **At delivery.** Open the generated report and compare it with the copy the
+   reader received. Check the version and delivery receipt. Today’s file can
+   be correct while the link still serves yesterday’s.
+
+When the records part ways, test your explanation on the smallest safe input.
+Report the boundary: “I found the order in the raw file. The date filter
+excluded it because it arrived after midnight.”
+
+A replay can overwrite newer data or send a second receipt. Get authorization
+first. Limit the affected range, isolate outbound effects and check whether
+a retry is safe. Verify the corrected report and the days on either side.

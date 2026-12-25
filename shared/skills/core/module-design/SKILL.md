@@ -1,30 +1,43 @@
 ---
 name: module-design
-description: Evaluates a refactor when callers repeat policy, a change touches many layers or an interface is hard to use correctly.
+description: Helps choose a simpler interface when callers repeat a rule, a change spans many layers or a refactor makes code harder to test.
 ---
 
-# Put a decision where it can be made once
+# Find the rule every caller has to learn
 
-Start with a real change that was difficult. Trace one caller from input to
-result and a second that handles the same rule differently. Find the knowledge
-that travels between them, not just lines that look alike.
+To list a customer’s orders, three screens fetch one page at a time. Each
+screen remembers the last cursor, asks for another page and decides when to
+stop. Two stop if the server repeats a cursor. The third keeps asking forever.
 
-1. Describe what callers must know today. Include call order, ownership,
-   defaults, timing, errors and cleanup as well as the function signature.
-2. Ask what happens if the wrapper disappears. If nothing but forwarding moves
-   to its caller, remove the layer. If several callers inherit the same tricky
-   rule, keep the boundary and move that rule behind it.
-3. Sketch the smallest interface a caller can use correctly. Compare a normal
-   call and a failure before and after. Don't hide important costs, irreversible
-   side effects or decisions the caller must make.
-4. Separate policy from a real external dependency where doing so makes failure
-   handling or testing clearer. Don't add interchangeable implementations for
-   a hypothetical second use.
+Fixing the third screen solves today’s problem. To decide where the loop
+belongs, ask who should have to remember that a cursor can repeat.
 
-For example, if every caller requests another page, checks for a repeated
-cursor and stops at a cap, put traversal in one iterator. Keep each caller's
-choice of which records to retain outside it.
+## Compare two real callers
 
-Test through the public behavior, including an interrupted operation. Measure
-success by how many places must understand the next rule change, not by how
-many files, classes or lines disappeared.
+Pick a change that was hard to make. Trace one ordinary use and one failure.
+Write down what the caller needs to know besides the function signature:
+which call comes first, who owns the result, which errors allow a retry, how
+much work a call does and who cleans up.
+
+Try removing a layer on paper. If all that moves is a call with the same
+arguments, the wrapper may have little to offer. If the same tricky decision
+lands in several places, you’ve found a job for that layer.
+
+## Sketch the next call site
+
+In the orders example, let one iterator fetch pages, enforce a limit and
+report a repeated cursor. Let each screen choose which orders to display.
+Make it clear that asking for another item can make a network request and
+that an interrupted list may be incomplete.
+
+Now try a fourth caller that needs only the first page. If your new interface
+forces it to download a year of orders, you hid a cost the caller needs to
+control. Revise the interface before moving the code.
+
+Separate a real external dependency when that lets you exercise the failure
+through the public interface. Don’t invent another implementation just to
+justify an abstraction.
+
+Show a caller before and after. Check ordinary results, early exit and an
+interrupted operation. Judge the change by how many places need to understand
+the next rule, not by the number of files you removed.

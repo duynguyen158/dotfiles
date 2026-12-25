@@ -1,34 +1,50 @@
 ---
 name: mcp-transport
-description: Checks Model Context Protocol services when changing a transport, proxy, tool schema or client registration.
+description: Checks Model Context Protocol services after a change to the transport, proxy, tool schema or client registration.
 ---
 
-# Check the service the client reaches
+# Can the client use the tool?
 
-Trace one tool from the server definition through the installed package,
-transport, route and client configuration. Verify the negotiated protocol and
-SDK versions. A health endpoint alone says nothing about tool availability.
+> The health check passed. I opened a fresh client and found the tool, but
+> the first call waited until I closed the event stream.
 
-## Check the transport
+That last detail tells you where to look. A server that can handle only one
+request at a time may spend it holding the stream open.
 
-- For stdio, launch the packaged command from the client's working directory.
-  Keep diagnostics off stdout and check shutdown when the client disconnects.
-- For Streamable HTTP, check the effective route after prefix rewrites. Confirm
-  the listener, allowed hosts and origins independently. Don't widen network
-  access to fix a routing error.
-- If a stream remains open, check that a second request can complete alongside
-  it. Distinguish request capacity from the number of sessions allowed. Check
-  buffering, timeouts and reconnection before changing concurrency.
-- If a proxy transforms events, test split frames, both line endings and the
-  final event. Preserve request IDs and handle unsupported encodings explicitly.
+Trace one tool from its definition through the installed package, route and
+client registration. Note the SDK versions and the protocol the client and
+server agreed to use. Use isolated fixtures and keep credentials out of traces.
 
-## Verify the contract
+## Follow a fresh connection
 
-Start a fresh client. Complete initialization, list tools and invoke an
-authorized read-only example. Compare the advertised schema to the client's
-actual arguments and the result it renders. Check errors as well as success.
+1. Start the actual client. Complete initialization and list the tools. If a
+   tool is missing, check the selected profile, registration and access rules
+   before changing the server.
+2. Compare the advertised input schema with the arguments the client sends.
+   Call a permitted read-only example. Check what the client displays as well
+   as what the server returns.
+3. Try an invalid argument and an unavailable tool in a controlled test.
+   Confirm the server refuses both before anything changes. Hiding a tool in
+   a list doesn’t prevent a direct call. Keep each identity within its intended
+   request or session.
 
-Keep identity scoped to the intended request or session. Apply access rules
-at invocation as well as discovery. Test that an unavailable tool or invalid
-argument is rejected before any side effect. Use isolated fixtures and keep
-credentials out of traces. Changing a registration doesn't authorize deployment.
+## Follow the transport you use
+
+**Standard input and output.** Launch the packaged command from the client’s
+working directory. If it starts in a terminal but fails in the client, compare
+how each finds the executable. Send diagnostics to standard error so a startup
+message can’t become the first protocol message. Close the input and check
+that the child exits.
+
+**Streamable HTTP.** Follow the route after the proxy rewrites the path.
+Check the listener, permitted hosts and origins separately. Don’t widen access
+to solve a path error. With a stream open, send a second request. Distinguish
+the number of sessions allowed from the number of simultaneous requests.
+Check buffering, timeouts and reconnection before changing capacity.
+
+**A proxy that edits events.** Split a single event across reads. Send two in
+one read. Try both common line endings and check the last complete event before
+disconnect. Preserve request IDs and handle unsupported encodings explicitly.
+
+Name the last step that worked. Changing a registration doesn’t authorize a
+deployment.

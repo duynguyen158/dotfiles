@@ -1,31 +1,46 @@
 ---
 name: terraform-plan
-description: Reviews Terraform or OpenTofu changes, state moves, unexpected replacements and drift.
+description: Reviews Terraform or OpenTofu plans when a resource moves, a replacement appears or live state differs from configuration.
 ---
 
-# Read the plan in the right context
+# You renamed a resource. Why does the plan want to delete it?
 
-Identify the root module, wrapper, workspace, backend, variable sources and
-locked versions. A shared module can affect several roots. Don't infer the
-target from the current directory or select a live environment by default.
+A name in a configuration, an address in state and the identity of a live
+object can change independently. Before you approve a replacement, find out
+which of the three the author meant to change.
 
-1. Trace inputs through locals, module calls and rendered templates. Check
-   formatting in the changed directories and validate each affected root.
-   For a fresh validation-only directory, use the project's equivalent of
-   `init -backend=false` when appropriate. Don't upgrade dependencies or
-   migrate a backend to make validation pass.
-2. For an authorized plan, inspect the complete comparison. Targeted plans
-   can hide dependencies. Separate drift from the intended change. Follow
-   unknown values into downstream replacements and review both orders of
-   create and destroy. Keep plans, state and sensitive inputs out of Git.
-3. For a rename, distinguish the configuration address from the live object.
-   Prefer a declarative `moved` block where supported. Verify that the plan
-   preserves the object instead of recreating it. Removing state ownership
-   doesn't move data or establish a new owner.
-4. For an actual replacement, identify which consumers depend on the old
-   identity, when a replacement becomes usable and how to preserve new writes
-   during rollback. Check the effective configuration after an approved rollout.
+## Establish what the plan describes
 
-Report validation, plan and applied state separately. If you can't read state,
-say what is unknown. A plan is not approval to apply, import, edit state,
-remove a lock or destroy anything.
+Identify the root module, project wrapper, workspace, backend, variable sources
+and locked versions. Don’t pick a live environment from the current directory
+alone. A shared module may affect several roots.
+
+Trace the value in question from its input through local expressions, module
+calls and rendered templates. Check formatting and validate each affected root.
+For a fresh directory where you only need validation, use the project’s
+equivalent of `init -backend=false` when appropriate. Don’t upgrade dependencies
+or migrate a backend just to make a check pass.
+
+## Account for every deletion
+
+Read the full authorized plan. A targeted plan may omit a dependency. Separate
+the author’s edits from changes someone already made to the live object.
+Follow values that won’t be known until apply into anything that depends on them.
+
+- **Only the address changes.** Prefer a declarative `moved` block where the
+  tool supports it. Look for the old address moving to the new one without a
+  destroy and create. If you still see a replacement, identify the field that
+  requires it.
+- **Another configuration takes ownership.** Identify the new owner and verify
+  the exact live object it will manage. Removing a state entry doesn’t copy
+  data, transfer ownership or prove the other configuration can find it.
+- **The object really must change.** Check whether the old object goes away
+  first or both must coexist. Can both use the same name? When can readers
+  switch? How will you keep writes made after the switch if you roll back?
+
+Report the strongest result you have: “I validated both roots. I couldn’t read
+remote state, so I don’t know yet whether the rename would replace anything.”
+After an approved rollout, check what the consuming application actually uses.
+
+Keep state, plans and sensitive inputs out of Git. Planning doesn’t authorize
+an apply, import, state edit, lock removal or deletion.

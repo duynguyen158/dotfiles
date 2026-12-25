@@ -1,57 +1,58 @@
 ---
 name: verify-behavior
-description: Chooses acceptance checks for a behavior change, especially when builds, service health or test doubles can give false confidence.
+description: Chooses checks for changes where a successful build, request or test double could hide a broken result.
 ---
 
-# Test the promise at the point of use
+# Check what the person at the other end gets
 
-Turn each requested outcome into a starting state, action and observable
-result. Add an adjacent behavior that must not change. Identify which existing
-checks already exercise them and where a false positive could slip through.
+> I downloaded the report. The first 100 rows were right. The last 17 were
+> missing, even though the download said “Complete.”
 
-## Pick evidence that distinguishes success from failure
+A status code couldn’t tell you that. Start with what the reader expects to
+see or do. Pick a small input that makes a wrong result obvious. Then follow
+it through the shortest real path that includes the change.
 
-- Use the narrowest real entry point that crosses the changed boundary. For a
-  changed return value, check the caller that displays, stores or forwards it.
-  For a configuration change, inspect the effective configuration the program
-  reads, including overrides and the selected profile.
-- Choose a small input with a known answer. Two identical frames can't prove
-  time selection. A file name can't prove a download contains readable data.
-  Open the artifact, check its contents and compare it to the requested input.
-- Exercise the named limits and failure paths. Where state changes, check the
-  state after rejection, retry or interruption, not just the response code.
-- For a running service, identify the serving revision and environment first.
-  Test discovery, a permitted operation and the final result separately. A
-  healthy process may serve an old build or an empty catalog.
+## Decide what would count as a pass
 
-Keep external writes and real user data out of local checks. Use only approved
-fixtures and clean up resources you created. Add a lasting regression test
-when it would catch a plausible user-visible failure, not a copy of the code.
+For each requested path, record who acts, where they start, what they do and
+what should happen. Include one adjacent behavior that must stay the same.
+Use existing evidence where it still applies. Track each case as passed,
+failed, blocked or not run.
 
-Run applicable checks on the integrated candidate. Report what actually ran,
-what failed and what remains unknown. Never turn a simulation into a claim
-about a live system.
+| Try this | Look for this |
+| --- | --- |
+| Export rows with a comma, a line break and a distinctive final row. | Open the file in another reader. Compare fields, order and the last row. |
+| Request two moments from a video with a visible scene change. | Decode both frames. Check what’s in them, not just their size. |
+| Go just below, exactly to and just over a limit. | Check the unit, whether the boundary counts and what remains after rejection. |
+| Interrupt a write after it takes effect but before the reply. | Retry and count how many records or deliveries actually resulted. |
+| Edit again while a save is pending. Let the older reply arrive last. | Reopen the document. The newer text should still be there. |
+| Try the same action with two approved test roles. | Check what each person can see and what changed on disk. |
 
-## Build a finite acceptance matrix
+Use approved fixtures. Keep private data and live writes out of local tests.
+Clean up what you created. Never edit the result to make a test look successful.
 
-Track one row per requested path. Record the actor, input, entry point,
-expected result, evidence and status. Use passed, failed, blocked or not run.
-Don't mark an entire feature passed because one route worked.
+## Follow the result across boundaries
 
-| Path | Distinguishing input | Evidence |
-| --- | --- | --- |
-| Export | Rows with a comma, a newline and a final sentinel | Parse with a second reader and compare fields, order and final row |
-| Media | Two visually different moments | Decode the requested times and compare content, not file size |
-| Limit | Just below, exactly at and just above the bound | Check the documented unit, result and absence of partial writes on rejection |
-| Retry | Interrupt after persistence but before acknowledgement | Repeat the action and count durable effects |
-| UI save | Edit again while the first save is pending | Deliver the older result last, reopen and check the newer value |
-| Permissions | Same operation under two approved test roles | Check visible fields and persisted state, not only the status code |
+If a function returns a different value, check the caller that displays,
+stores or forwards it. If you changed a setting, check the value the running
+program reads after profile selection and overrides.
 
-For an asynchronous job, follow submission through execution to the object
-the reader opens. Record the job and artifact relationship privately. A queued
-job, a completed worker and a usable result are three different observations.
+For a service, identify the environment and serving revision first. Confirm
+the client can discover the feature, use it and open the result. For a job
+that runs later, connect the submission to the worker and the worker to the
+specific file. A queue receipt proves only that the queue accepted the job.
 
-When a case fails, find the last correct boundary. Compare the same fixture at
-the next boundary before changing code. After the fix, rerun the failing case
-and the nearest unaffected case. Reuse earlier evidence only where neither
-the relevant code nor its inputs changed.
+## When a check fails
+
+Find the last place the input was still correct. In the report example,
+compare the number of records the reader requested, the writer received and
+the file contains. If the writer got 100, start with the page boundary. If
+it got 117, inspect the write and the download.
+
+After the edits settle, rerun the failing case, the nearest unaffected case
+and checks for callers. Reuse earlier results only if the inputs and relevant
+code haven’t changed. Keep a regression test if it can catch a real failure
+without copying the implementation.
+
+Say exactly how far you got. “I verified all 117 rows in the local export.
+I couldn’t reach the hosted report” tells the reader which risk remains.

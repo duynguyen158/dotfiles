@@ -1,58 +1,61 @@
 ---
 name: capture-lessons
-description: Identifies durable guidance after a standing correction, a verified surprise, a substantial handoff or a session wrap-up.
+description: Decides what to remember after a correction, a verified surprise, a substantial handoff or a session wrap-up.
 ---
 
-# Decide what the next person should do differently
+# What would you do differently next time?
 
-A correction or a closing remark is a reason to review, not permission to
-rewrite instructions. Follow the project's retrospective and editing rules.
-Skip routine lookups unless a new fact changes a future decision.
+“I spent an hour figuring out why the fix didn’t work” belongs in a conversation.
+Here’s the part worth keeping:
 
-1. State the trigger, the action to take next time and the evidence for it.
-   Keep an explicit standing preference or one verified lesson. Leave out
-   unexplained failures, task history, private examples and one-off requests.
-2. Find the existing owner of the decision. Correct the smallest relevant
-   passage instead of appending a competing rule. Keep project-wide constraints
-   in project instructions and procedures in the skill that uses them.
-3. Consider a shared rule only if it recurs in independent projects or reflects
-   an explicit general preference. Two worktrees of one project don't count.
-   Remove assumptions about local tools and access. If removing private detail
-   makes the rule useless, keep it private.
-4. Propose the exact wording and destination when a change is outside the
-   authorized scope. Never edit an installed copy or promote a lesson globally
-   from an unrelated task. Review authorized source changes like any other diff.
+> Before testing a deployed fix, compare the version serving the request with
+> the one you meant to test. If they differ, say which version you reached.
 
-Treat an improvement idea as a hypothesis, not a user preference. Compare one
-change against the previous behavior on the same safe example and a different
-case it must not break. Name the result that would make you revert. Do not adopt
-an inconclusive experiment as policy.
+That tells the next person when to act, what to check and why the answer matters.
+It will still help after everyone forgets the incident.
 
-If nothing changes the next action, leave the guidance alone.
+## Decide whether to write anything
 
-## Route the lesson
+Review a standing correction when the user makes it. Before handing off
+substantial work, ask whether you learned something that changes a future
+action. A closing remark is another chance to ask that question. It doesn’t
+give you permission to change instructions.
 
-| Observation | Destination |
+One verified finding can justify a local correction. Keep explicit standing
+preferences, too. Skip unexplained failures, one-off requests, routine lookups
+and anything the existing instructions already cover. If nothing qualifies,
+leave the files alone.
+
+## Put the lesson where someone will need it
+
+| What happened | Where it belongs |
 | --- | --- |
-| A project wrapper supplies an essential build flag | The project's build instructions |
-| A second unrelated reader silently accepts truncated exports | The existing shared verification skill, as a proposal |
-| A personal workflow depends on private machine details | Private guidance, never the public library |
-| A test failed once and passed without explanation | The task record, not standing instructions |
+| A project’s build wrapper supplies a required flag. | The instructions for building that project. |
+| Two unrelated projects accepted truncated exports. | A proposed example in the shared verification guide. |
+| A useful shortcut depends on private machine details. | Private guidance, if the user wants it saved. |
+| A test passed on the second try for no known reason. | The task record, not a standing rule. |
 
-Before proposing a new skill, compare its trigger to existing descriptions.
-If both would fire for the same decision, consolidate. If the same warning
-appears in three places, choose one owner and remove redundant wording only
-where authorized. Keep mandatory local gates usable without global skills.
+Read the project instructions and the skill that owns the decision. Keep
+project-wide rules and directions to relevant skills in the project instructions.
+Put the detailed procedure in one place. If two skills would fire for the same
+decision, consolidate where authorized. Create a skill only for a distinct,
+recurring workflow. Don’t make local safeguards depend on a personal installation.
 
-Use this promotion note in the conversation:
+## Propose a shared change
 
-    Trigger: When will the next person need this?
-    Evidence: Which independent cases or explicit preference support it?
-    Proposed edit: Which source section changes, and what exact words replace it?
-    Counterexample: When would the instruction be wrong?
-    Check: What would the next person do differently?
+Look for independent cases or an explicit general preference. Two checkouts
+of the same repository count once. Remove private examples and local assumptions.
+If the advice no longer works, keep it local.
 
-For example, replace “watch out for stale builds” with “Before testing a
-deployed fix, compare the serving revision with the candidate. If they differ,
-report the old revision rather than attributing its behavior to the patch.”
-Don't preserve the incident ID or turn the finding into a mandatory deployment.
+> I’d add this to the export check in `verify-behavior`: “Put a recognizable
+> value in the last row and look for it in a second reader.” Two exporters
+> passed their download checks with missing rows. This catches a missing tail,
+> but you still need a count to catch a missing row in the middle.
+
+Give the wording and destination instead of editing outside your authority.
+Change the source, never an installed copy. Review and verify any edit under
+the same rules as the rest of the work.
+
+Treat an idea for improving the workflow as an experiment. Compare one change
+on the original safe case and a second case it must not break. Decide in advance
+what would make you revert. An inconclusive result isn’t a new user preference.

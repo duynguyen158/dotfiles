@@ -1,33 +1,52 @@
 ---
 name: claim-review
-description: Tests factual claims for unsupported attribution, scale, causality or novelty before sharing a draft.
+description: Tests a draft’s factual claims, especially claims about who did something, how widespread it is, what caused it or whether it’s new.
 ---
 
-# Test the strongest claim
+# What will a reader believe after reading the headline?
 
-Read the headline and conclusion first. Write the proposition a reader would
-take away. Check that proposition against the cited passage, not just the
-body's more qualified wording. Identify what observation would change your
-mind. Don't invent objections to fill a quota.
+“New bus lanes cut crashes in half.” You open the story and learn that the
+city recorded four crashes on one street last spring and two this spring.
+The count halved. Did the lanes cause the drop? Did it happen citywide?
 
-- **Attribution.** Ask whether several accounts repeat one source. A matching
-  name or writing style isn't proof of identity. Narrow the claim to the
-  observed behavior unless independent evidence supports attribution.
-- **Scale.** Find the denominator, sampling rule, exclusions and comparison
-  period. A larger count can reflect better coverage rather than growth.
-- **Cause.** Put events on comparable clocks. Separate event, recording and
-  publication dates. Test whether a common upstream change or a routine
-  process explains both observations.
-- **Novelty.** Look for the exact claim in earlier primary records, disclosures
-  and reporting. Compare dates and scope. Separate a new example of a known
-  pattern from a new finding. Report the search boundary instead of treating
-  an empty result as proof that nobody reported it.
+Read the title and conclusion before the qualifications in the middle. Write
+down the claim a hurried reader would take away. Now find the passage, table
+or observation that supports each part of it.
 
-For each material gap, quote the disputed wording, identify the strongest
-competing explanation and give a check that could distinguish the two. Offer
-the narrowest accurate rewrite. Lead with errors that change the conclusion,
-then qualifications. If the claim stands, state what you ruled out.
+## Try the strongest ordinary explanation
 
-Distinguish self-review from independent review. Flag missing confirmation or
-a need for comment for the editor. Don't contact anyone or publish the draft
-as part of the review.
+**Who did it?** Trace apparently independent accounts to their sources. Three
+stories citing the same witness give you one witness. A shared name or a
+similar writing style doesn’t establish identity. If you can verify the action
+but not the actor, say what happened and leave the actor open.
+
+**How big is it?** Check the denominator, sample, exclusions and comparison
+period. Did traffic on that street also fall by half? Do the figures count
+crashes or people hurt? If the base is small, give the counts.
+
+**What caused it?** Put dates on the same clock. Separate when something
+happened from when someone recorded or published it. Check that the proposed
+cause came first. Ask what else changed. Roadwork could have diverted traffic
+from the same street.
+
+**Is it new?** Look for the precise claim in earlier reporting, disclosures
+and primary records. Someone may have described the pattern years ago even
+if this example is new. Name the sources, search terms and period you checked.
+“I found no earlier mention in the minutes from 2020 to 2025” is defensible.
+“Nobody knew” generally isn’t.
+
+## Give the editor a usable choice
+
+Lead with errors that change the conclusion. For each material gap, quote the
+wording, give the strongest competing explanation and name evidence that
+would change your judgment. Offer a sentence the evidence supports now.
+
+> I’d write “Crashes on Oak Street fell from four to two in the spring after
+> the lanes opened.” To make a claim about safety per trip, I’d want traffic
+> counts for both springs. To credit the lanes, I’d also check comparable
+> streets and longer trends.
+
+If the claim holds up, say what you ruled out. Don’t invent a complaint.
+Distinguish your own second read from independent review. Flag missing comment
+or confirmation for the editor. Don’t contact anyone or publish as part of
+this check.

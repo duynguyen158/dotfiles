@@ -1,35 +1,58 @@
 ---
 name: github-cli-workflow
-description: Resolves GitHub repository, worktree and workflow-run context before diagnosing a failed check or acting on a branch.
+description: Checks the repository, branch, worktree and workflow run before using the GitHub CLI or diagnosing a failed check.
 ---
 
-# Verify what a GitHub command will affect
+# Make sure you’re looking at the right run
 
-Use Git for local history and worktrees. Use the GitHub CLI for hosted state.
-A local branch, its upstream and a pull request's source can belong to three
-different repositories.
+> I found the failing job. It ran on yesterday’s version of the branch.
+> The check for your latest change hasn’t started.
 
-## Separate local and remote state
+You can save a long debugging session by matching the failure to the revision
+first. Use Git to identify the work on disk and the GitHub CLI to see what the
+host ran.
 
-- Inspect the working tree, branch tracking and `git worktree list`. A branch
-  may belong to another checkout. Preserve pending work and start from a known
-  revision when isolation is needed. Don't reset or repurpose an active tree.
-- Check `gh repo view --json nameWithOwner,defaultBranchRef` and use `--repo`
-  explicitly for an ambiguous target. Check the head owner for forks. Treat a
-  detached checkout as a revision, not a branch to publish.
-- Use the configured authentication and signing setup. Check identity without
-  displaying secrets. Read access is not evidence of write permission. If an
-  operation is denied, distinguish the wrong target from missing authorization
-  before requesting any change.
+## Which checkout and which repository?
 
-## Trace a failed check
+```sh
+git status --short --branch
+git worktree list
+git rev-parse HEAD
+gh repo view --json nameWithOwner,defaultBranchRef
+```
 
-Match the workflow run to the event, revision and attempt. A merge candidate
-can differ from the branch tip. Use `gh run view` to find the first failing
-job and step. Inspect only the relevant log excerpt and remove sensitive data
-before sharing. Distinguish a skipped path filter, cancelled job, stale result
-and actual assertion failure.
+Compare the local branch, its upstream and the pull request’s source owner.
+In a fork they can point to different places. Set `repo` to the intended
+owner and repository and pass `--repo "$repo"` when the target is ambiguous.
+A detached checkout identifies a revision, not a branch to publish.
 
-Report the specific failing command and next useful check. Don't rerun a job,
-post a comment or change repository settings merely to diagnose access. If a
-write times out, inspect hosted state before deciding whether to repeat it.
+Preserve pending edits. If the branch already belongs to an active worktree,
+don’t reset it or take it over. Use a separate checkout at the intended
+revision when you need isolation.
+
+## Which check failed?
+
+```sh
+gh pr checks "$number" --repo "$repo"
+gh run view "$run" --repo "$repo" --json event,headSha,attempt,jobs
+```
+
+Match the event, revision and attempt. A check may run on a proposed merge
+rather than the branch tip. If the check never started, inspect its branch
+and path filters. If it stopped early, distinguish cancellation from a failed
+assertion. A skipped downstream job may only tell you that its prerequisite
+failed.
+
+Find the first failing step in the relevant attempt. Read just enough of its
+log to identify the command and the error. Remove sensitive details before
+sharing an excerpt. Give the next check that would explain the failure.
+
+## When access fails
+
+Check the target and the active identity without showing credentials. A
+successful read proves only read access. Keep the configured authentication,
+signing and branch protections. Ask the owner to restore missing access rather
+than changing permissions to test a theory.
+
+Don’t rerun jobs, post comments or change settings as a diagnostic. If an
+authorized write times out, read the hosted state before trying again.
