@@ -50,6 +50,12 @@ Ask for a concrete finding or the strongest assumption each reviewer checked
 and how. Never set a quota. If you can only review your own work, say so.
 Self-review doesn’t satisfy a requirement for independent review.
 
+Every change that includes prose needs an editorial pass. Apply `write-clearly`
+to the changed text, including rules and skills. Can a first-time reader tell
+who does what and why? Check that the edit preserved each requirement. For
+example, “Check before publishing” loses the requirement in “Get the owner’s
+approval before publishing.” Flag the gap and suggest exact wording.
+
 Read the whole change once for the intended audience. Check examples, links,
 images, file names, branch and commit message for private details. For prose
 alone, follow the instructions literally and check claims against the source.

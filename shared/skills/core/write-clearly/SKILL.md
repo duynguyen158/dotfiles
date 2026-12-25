@@ -1,9 +1,15 @@
 ---
 name: write-clearly
+alwaysApply: true
 description: Use before writing or editing anything people will read, from a one-line reply or code comment to a guide, story, review or pull request.
 ---
 
 # Write for one person
+
+Use this guide for anything a person or agent will read: replies, docs,
+comments, commits, pull requests, rules and skills, including this one.
+When you edit, make the passage clearer without changing its meaning,
+technical details or requirements. Read it once more as a newcomer.
 
 Imagine the person who asked sitting across the table. They have a minute
 before they have to leave. What would you tell them first? Say that. If they

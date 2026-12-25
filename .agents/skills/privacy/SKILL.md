@@ -3,10 +3,11 @@ name: privacy
 description: Run before every commit and push, and whenever writing anything tracked in this public repo (docs, AGENTS.md, skills, code comments, config, commit messages, retrospective lessons). Always part of adversarial-reviewer.
 ---
 
-# Privacy and sensitivity
+# What could a stranger learn from this change?
 
-This repo is public. Treat every tracked file, commit message and branch name as
-published to strangers, permanently.
+Assume anyone can read every tracked file, commit message and branch name
+forever. Read examples as carefully as settings. A sample command can tell
+someone how to reach a machine even when you’ve removed the password.
 
 ## Keep out of the repo
 

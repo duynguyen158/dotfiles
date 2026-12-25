@@ -4,16 +4,15 @@ description: Use when the user thanks you, says they are done/wrapping up, says 
 condition: User says thanks, wrap up, done, continue next session, ship it, good enough, or otherwise signals the session is ending.
 ---
 
-# Session Retrospective / Agent Self-Improvement
+# What should the next person do differently?
 
-When the user signals wrap-up, proactively review the current chat and decide whether durable repo-specific lessons should be captured for future agents.
+When the user says “thanks,” “that’s all,” “ship it” or “let’s continue
+next session,” review the conversation before you sign off. Look for a
+decision someone working in this repo will face again.
 
-Trigger phrases include, but are not limited to:
-
-- "thanks", "thank you", "thx"
-- "that's all", "we're done", "let's stop here"
-- "next session", "we'll continue later"
-- "wrap up", "ship it", "good enough"
+“I fixed the rebuild” won’t help them. “On Air, use the direct rebuild
+command to keep the locked inputs” tells them when to act and why.
+If the Mac skill already says that, don’t add it again.
 
 ## Goals
 
