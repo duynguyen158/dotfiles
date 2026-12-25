@@ -83,8 +83,9 @@ skill, never in a README.
 
 `shared/skills/` is a public library, not guidance for this checkout. Keep
 project rules in `.agents/skills/`. Each shared skill has one instruction-only
-`SKILL.md` with a matching `name` and a specific `description`. List it once
-in `shared/skills.json`. Check discovery outside a repo and alongside project
+`SKILL.md` with a matching `name` and a specific `description`. Put it under
+`shared/skills/<collection>/<name>/` with a name unique across collections.
+Check discovery outside a repo and alongside project
 skills. Don't depend on same-name skills merging or on contributors having
 user skills installed.
 

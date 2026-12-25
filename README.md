@@ -27,7 +27,7 @@ Then follow that machine's README to apply it.
 and `workflow` for GitHub, SDK checks and lessons from previous work. `caro`
 also gets `operations` and `research`.
 
-1. Choose collections from [the catalog](shared/skills.json). Set
+1. Choose [collection folders](shared/skills). Set
    `omp.skillCollections` in the machine's `nix/home-manager/default.nix`
    to change the selection. Use `[]` to opt out.
 2. Rebuild as described in the machine's README. If a name is already in use
@@ -39,8 +39,9 @@ omp skill list "$HOME" --json
 ```
 
 Home Manager links each selected skill under `~/.omp/agent/skills`. Edit the
-[source files](shared/skills), not the installed links. Project instructions
-and private skills stay separate.
+source files, not the installed links. To add a skill, create
+`shared/skills/<collection>/<name>/SKILL.md` and include it in Git.
+The next rebuild picks it up if you selected that collection.
 
 ## Neovim on the Macs
 

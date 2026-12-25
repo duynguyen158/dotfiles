@@ -1,23 +1,27 @@
 { config, lib, ... }:
 
 let
-  collections = builtins.fromJSON (builtins.readFile ../skills.json);
-  names = lib.concatLists (builtins.attrValues collections);
-  selected = lib.unique (lib.concatMap (group: collections.${group}) config.omp.skillCollections);
-  entries = builtins.readDir ../skills;
+  dirs = path:
+    let entries = builtins.readDir path;
+    in lib.filter (name: entries.${name} == "directory") (builtins.attrNames entries);
+  collections = dirs ../skills;
+  skills = group: map (name: {
+    inherit name;
+    source = ../skills + "/${group}/${name}";
+  }) (dirs (../skills + "/${group}"));
+  all = lib.concatMap skills collections;
+  selected = lib.concatMap skills (lib.unique config.omp.skillCollections);
   root = ".omp/agent/skills";
-  source = name: ../skills + "/${name}";
-  validSkill = name:
+  validSkill = { name, source }:
     builtins.match "[a-z0-9]+(-[a-z0-9]+)*" name != null
-    && (entries.${name} or null) == "directory"
-    && builtins.readDir (source name) == { "SKILL.md" = "regular"; }
+    && builtins.readDir source == { "SKILL.md" = "regular"; }
     && builtins.match "---\nname: ${name}\ndescription: [^\n]+\n---\n\n# .+" (
-      builtins.readFile (source name + "/SKILL.md")
+      builtins.readFile (source + "/SKILL.md")
     ) != null;
 in
 {
   options.omp.skillCollections = lib.mkOption {
-    type = lib.types.listOf (lib.types.enum (builtins.attrNames collections));
+    type = lib.types.listOf (lib.types.enum collections);
     default = [ "core" "workflow" ];
     description = "Collections of user skills to expose to OMP.";
   };
@@ -25,17 +29,17 @@ in
   config = {
     assertions = [
       {
-        assertion = lib.sort builtins.lessThan names == builtins.attrNames entries;
-        message = "List each shared skill directory exactly once in shared/skills.json.";
+        assertion = lib.allUnique (map (skill: skill.name) all);
+        message = "Shared skill names must be unique across collections.";
       }
       {
-        assertion = builtins.all validSkill names;
+        assertion = builtins.all validSkill all;
         message = "Each shared skill needs a matching name and a single SKILL.md file.";
       }
     ];
 
     home.file = builtins.listToAttrs (
-      map (name: lib.nameValuePair "${root}/${name}" { source = source name; }) selected
+      map (skill: lib.nameValuePair "${root}/${skill.name}" { inherit (skill) source; }) selected
     );
 
     # A backup suffix would otherwise let activation move a personal skill aside.
@@ -48,7 +52,7 @@ in
               exit 1
             fi
           done
-          for name in ${lib.escapeShellArgs selected}; do
+          for name in ${lib.escapeShellArgs (map (skill: skill.name) selected)}; do
             path="$HOME/${root}/$name"
             if [[ -L "$path" && $(readlink "$path") == ${builtins.storeDir}/*-home-manager-files/${root}/"$name" ]]; then
               continue
