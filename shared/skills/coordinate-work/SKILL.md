@@ -32,3 +32,37 @@ remaining risks. Name the first action and what would prove it worked. Verify
 the receiving workspace can access the required files and tools. A summary
 doesn't move uncommitted work, running processes or user approvals. Report
 receipt, active work and completion separately.
+
+## Give each worker a contract
+
+Use this brief, replacing every line with something observable:
+
+    Outcome: what a caller should be able to do
+    Own: files or decisions this worker alone may change
+    Consume: input shape, revision and prerequisite decisions
+    Preserve: behavior, existing edits and interfaces that must not change
+    Return: changed paths, checks and results, open risks
+    Stop: first action requiring more access or a product decision
+    Exclude: publication, external writes and unrelated cleanup
+
+For example, for a new export format, settle column names, null handling and
+ordering before splitting the writer from the reader. Assign the shared fixture
+to one owner. Have the reader consume the writer's actual bytes at integration.
+Two passing tests built around separate examples don't prove compatibility.
+
+## Decide when to intervene
+
+- A worker needs a shared decision: resolve it once, notify every affected
+  consumer and let unrelated work continue.
+- A second attempt would repeat the same failure with no changed input or
+  evidence: stop that path. Ask for the failed assumption and smallest
+  observation that would distinguish the remaining explanations.
+- Two workers need the same file: give one the edit and the other a read-only
+  contract check. Never race edits and choose the last writer.
+- A worker claims completion: compare the result with the acceptance conditions,
+  including exclusions. Run the integrated checks after related edits settle.
+  Don't substitute a worker's summary for the final artifact.
+
+Only the coordinator takes unresolved trade-offs to the requester. Give a
+recommendation and explain what changes under the alternative. Keep editing,
+independent review and approval separate.

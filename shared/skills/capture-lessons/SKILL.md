@@ -29,3 +29,30 @@ case it must not break. Name the result that would make you revert. Do not adopt
 an inconclusive experiment as policy.
 
 If nothing changes the next action, leave the guidance alone.
+
+## Route the lesson
+
+| Observation | Destination |
+| --- | --- |
+| A project wrapper supplies an essential build flag | The project's build instructions |
+| A second unrelated reader silently accepts truncated exports | The existing shared verification skill, as a proposal |
+| A personal workflow depends on private machine details | Private guidance, never the public library |
+| A test failed once and passed without explanation | The task record, not standing instructions |
+
+Before proposing a new skill, compare its trigger to existing descriptions.
+If both would fire for the same decision, consolidate. If the same warning
+appears in three places, choose one owner and remove redundant wording only
+where authorized. Keep mandatory local gates usable without global skills.
+
+Use this promotion note in the conversation:
+
+    Trigger: When will the next person need this?
+    Evidence: Which independent cases or explicit preference support it?
+    Proposed edit: Which source section changes, and what exact words replace it?
+    Counterexample: When would the instruction be wrong?
+    Check: What would the next person do differently?
+
+For example, replace “watch out for stale builds” with “Before testing a
+deployed fix, compare the serving revision with the candidate. If they differ,
+report the old revision rather than attributing its behavior to the patch.”
+Don't preserve the incident ID or turn the finding into a mandatory deployment.

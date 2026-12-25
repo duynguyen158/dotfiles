@@ -31,3 +31,27 @@ when it would catch a plausible user-visible failure, not a copy of the code.
 Run applicable checks on the integrated candidate. Report what actually ran,
 what failed and what remains unknown. Never turn a simulation into a claim
 about a live system.
+
+## Build a finite acceptance matrix
+
+Track one row per requested path. Record the actor, input, entry point,
+expected result, evidence and status. Use passed, failed, blocked or not run.
+Don't mark an entire feature passed because one route worked.
+
+| Path | Distinguishing input | Evidence |
+| --- | --- | --- |
+| Export | Rows with a comma, a newline and a final sentinel | Parse with a second reader and compare fields, order and final row |
+| Media | Two visually different moments | Decode the requested times and compare content, not file size |
+| Limit | Just below, exactly at and just above the bound | Check the documented unit, result and absence of partial writes on rejection |
+| Retry | Interrupt after persistence but before acknowledgement | Repeat the action and count durable effects |
+| UI save | Edit again while the first save is pending | Deliver the older result last, reopen and check the newer value |
+| Permissions | Same operation under two approved test roles | Check visible fields and persisted state, not only the status code |
+
+For an asynchronous job, follow submission through execution to the object
+the reader opens. Record the job and artifact relationship privately. A queued
+job, a completed worker and a usable result are three different observations.
+
+When a case fails, find the last correct boundary. Compare the same fixture at
+the next boundary before changing code. After the fix, rerun the failing case
+and the nearest unaffected case. Reuse earlier evidence only where neither
+the relevant code nor its inputs changed.

@@ -29,3 +29,25 @@ applicable metadata and give credit or sign-off only when warranted.
 Keep hooks and signing in place. Confirm the resulting revision and account
 for remaining changes. A local commit does not authorize a push, history
 rewrite or release.
+
+## Choose the subject deliberately
+
+Read recent subjects on the destination branch. Keep a required prefix, but
+don't import a different project's tags or ticket format. When no convention
+exists, use sentence case, an imperative verb and no trailing period. Count
+the eight words after any required prefix.
+
+| Intent | Weak | Prefer |
+| --- | --- | --- |
+| Fix | Fix retry bug | Prevent duplicate receipts after a timeout |
+| Add | Implement export feature | Export selected rows as CSV |
+| Refactor | Clean up parsing | Centralize date parsing without changing accepted formats |
+| Breaking | Update schema | Require a currency on every invoice |
+
+For a breaking change, explain the old behavior, the replacement and what a
+caller must do before upgrading. For a revert, identify the reverted change
+and the symptom that prompted it. Don't paste the PR checklist into history.
+
+Try the split test: could a maintainer revert this commit without reverting
+an unrelated fix? If not, separate the changes. Conversely, don't separate
+a schema change from the migration needed to keep existing data readable.

@@ -35,3 +35,47 @@ Don't manufacture findings or silently approve an unresolved risk.
 
 Recheck the affected behavior after fixes. If the base or candidate changes,
 review the new comparison before relying on the verdict.
+
+## Gate substantial agent-authored changes
+
+Before publication, freeze the base and head revisions. For pending edits use
+an immutable patch including new files. Review the merge-base comparison for
+a PR, not the difference between two branch tips. Finish prose edits first.
+
+When delegation is available and permitted, run three independent read-only
+reviews in parallel. Give each the same comparison, expected behavior, project
+rules and sanitized check results. Withhold the author's conclusions and other
+reviews. Reviewers don't edit, delegate, post comments or approve the PR.
+
+| Reviewer | Required exercise |
+| --- | --- |
+| Saboteur | Interrupt a state transition on paper. Trace the next attempt, including duplicated effects and misleading success. |
+| New Hire | Follow the documented happy path from a clean checkout. Identify the first unstated dependency and the regression check. |
+| Security Auditor | Follow one sensitive value from input to storage, diagnostics and output. Check who can read it at each step. |
+
+Require each reviewer to return a finding or the strongest assumption tested
+and the evidence for it. Do a separate privacy pass over the public text,
+file names, examples, branch and commit message. For prose alone, follow the
+instructions literally and check the audience instead of inventing runtime
+failure cases. Project gates still apply.
+
+Use this report format:
+
+    Scope: base, head, intended behavior
+    Verdict: BLOCK | CONCERNS | CLEAN
+    Findings: file:line — trigger, violated contract, consequence, fix
+    Evidence: checks run, assumptions tested, gaps
+
+- BLOCK for a required fix or missing mandatory review. Stop publication.
+- CONCERNS for material unresolved risk. Fix it or record who accepted what
+  risk and why. Acceptance cannot waive privacy or access rules.
+- CLEAN when only optional improvements remain.
+
+For example, “retry might fail” is not a finding. “The receipt is written
+before the file closes. A failed close leaves the retry skipping an incomplete
+file. Write the receipt after close and test that failure” is actionable.
+
+If independent review isn't possible, disclose the limitation. Never label a
+self-review independent. Recheck both revisions immediately before publishing.
+If either moved, rerun the gate on the new comparison. A title-only edit needs
+another prose check, not a new runtime review.

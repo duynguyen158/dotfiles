@@ -33,3 +33,55 @@ Opening a request is not approval to merge. For an authorized merge, confirm
 the latest reviewed head, base, required checks and permitted strategy. Bind
 the operation to that head where supported. Report a queue entry as queued,
 not merged. Never bypass branch rules to meet a requested format.
+
+## Inspect a GitHub comparison
+
+Set `repo` to the destination owner and repository, `base_ref` to the fetched
+target ref and `head` to the source branch. Check the fork owner separately.
+
+```sh
+gh pr list --repo "$repo" --state open --head "$head" \
+  --json number,url,baseRefName,headRefName,headRepositoryOwner,headRefOid
+git rev-parse "$base_ref" HEAD
+git log --oneline "$base_ref..HEAD"
+git diff --stat "$base_ref...HEAD"
+git diff "$base_ref...HEAD"
+```
+
+If an unrelated commit appears, resolve the base or branch selection before
+explaining the diff. For a stack A → B → C, review B against A and C against B.
+After A merges, fetch the new base and inspect B again. A squash can leave the
+old commits in the comparison even though their changes already landed.
+
+## Default body
+
+```md
+## Why
+What failed or was impossible, for whom and under what condition?
+
+## What changed
+Describe the visible result first. Explain only the decisions a reviewer
+would otherwise have to reconstruct.
+
+## Verification
+Give the command or action, observed result and any untested boundary.
+
+## Risks and rollout
+Include only when order, compatibility or recovery affects the reviewer.
+```
+
+Replace the prompts with evidence. For example, “Close the editor during a
+save, reopen it and confirm the draft survives” is a test plan. “I closed the
+editor during a save and recovered the draft after reopening” is a result.
+Don't switch tenses without running the check.
+
+After an authorized create or edit, read the published request back:
+
+```sh
+gh pr view "$number" --repo "$repo" \
+  --json url,title,body,isDraft,baseRefName,headRefName,headRefOid
+```
+
+Compare the head ID to the reviewed commit. Check the rendered lists and code
+blocks, especially when the body came through a shell. Use a body file or
+quoted heredoc so backticks stay text.
