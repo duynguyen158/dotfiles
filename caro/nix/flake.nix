@@ -138,7 +138,8 @@
                 HOMEBREW_NO_ENV_HINTS = "1";
                 HOMEBREW_NO_ANALYTICS = "1";
               };
-              autoUpdate = true;
+              # Nix updates Homebrew through brew-src. Bundle still upgrades packages.
+              autoUpdate = false;
               # Make sure only packages specified in this configuration are installed
               cleanup = "uninstall";
               extraFlags = [ "--force" ];
