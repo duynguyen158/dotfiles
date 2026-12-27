@@ -24,7 +24,7 @@
       ssh.variant = "ssh";
       core = {
         editor = "nvim";
-        sshCommand = toString (pkgs.writeShellScript "git-ssh" (builtins.readFile ../../../shared/home-manager/git-ssh.sh));
+        sshCommand = "${pkgs.writeShellScript "git-ssh" (builtins.readFile ../../../shared/home-manager/git-ssh.sh)} default";
       };
       init = {
         defaultBranch = "main";
