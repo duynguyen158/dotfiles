@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   programs.git = {
@@ -20,8 +20,10 @@
         name = "Duy Nguyen";
         email = "57234880+duynguyen158@users.noreply.github.com";
       };
+      ssh.variant = "ssh";
       core = {
         editor = "nvim";
+        sshCommand = toString (pkgs.writeShellScript "git-ssh" (builtins.readFile ../../../shared/home-manager/git-ssh.sh));
       };
       init = {
         defaultBranch = "main";
