@@ -195,6 +195,12 @@ thing. Omit the serial comma unless clarity or house style calls for it.
 - **Error message:** Say what survived and how to recover. “I couldn’t save
   your changes” suits a personal reply. In the app, try “Your draft is still
   here. Reconnect and choose Save.” Verify that promise first.
+- **CV or portfolio:** Give the scope of the role before the highlights.
+  “Maintains the city’s trail maps. Added step-free routes to 12 parks.”
+  When the heading names the person, start with the verb. Keep the voice
+  consistent and use past tense for finished work. Distinguish the person’s
+  contribution from the team’s. An invitation alone doesn’t establish that
+  someone spoke.
 - **Review:** “If the second page is empty, this loop asks for it forever.
   Stop when the service returns no next page.” Give the location and say
   whether the fix blocks approval.
