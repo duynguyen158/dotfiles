@@ -57,6 +57,8 @@ in the title and use a body like this, substituting your own evidence:
 > you already downloaded, generate it again.
 
 Omit sections that don’t help the decision. Keep plans separate from results.
+Put instructions for this merge here, not in a file that outlives it. “Check
+the number before merging” makes no sense to someone reading the file later.
 Check that the audience can see any links and that the labels disclose nothing
 private. Use a closing keyword only if merging should close the issue.
 

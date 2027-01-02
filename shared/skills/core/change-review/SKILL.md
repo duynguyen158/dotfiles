@@ -56,6 +56,9 @@ who does what and why? Check that the edit preserved each requirement. For
 example, “Check before publishing” loses the requirement in “Get the owner’s
 approval before publishing.” Flag the gap and suggest exact wording.
 
+For a long rewrite, have someone else walk through the old version and account
+for every rule. Reading only the new one won’t show what’s missing.
+
 Read the whole change once for the intended audience. Check examples, links,
 images, file names, branch and commit message for private details. For prose
 alone, follow the instructions literally and check claims against the source.
@@ -75,6 +78,8 @@ A useful clean review might end: “I checked that a retry produces only one
 file. I couldn’t simulate a full disk.” Say what you didn’t test without
 turning every untested possibility into a defect.
 
-After a fix, rerun the affected checks. Recheck both revisions just before
+After a fix, rerun the affected checks. Ask the reviewer who raised a finding
+to check how you resolved it. If the finding is wrong, show the evidence
+instead of adding words to satisfy it. Recheck both revisions just before
 publication. If either moved, repeat the review on the new comparison. If only
 the title changed, check the wording and audience again.

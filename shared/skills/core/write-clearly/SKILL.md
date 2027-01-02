@@ -62,6 +62,10 @@ rest. Use **we** only when the reader knows who’s included.
 | “Users are advised to retain their receipt.” | “Keep your receipt. You’ll need the number at the top to get a refund.” |
 | “We’re seeing reports of delays.” | “Three drivers told us they waited more than an hour.” |
 
+Check that “you” doesn’t shrink a rule. “We’ll delete photos you mark private”
+leaves out the ones your sister marked. If the rule covers both, say “photos
+marked private.”
+
 Don’t put yourself in every sentence. “I checked the logs and I found that
 I could see two charges” buries the news. “The log shows two charges” gets
 there faster. If you learned it from a colleague, say so. Don’t turn their
@@ -139,6 +143,16 @@ if it helps them look something up or work with someone else.
 
 Say where a comparison stops working. Two purchases for the same amount can
 be two real orders. The order number, not the price, tells them apart here.
+
+Draw the whole idea before its parts. A newcomer should get the first picture
+in about 10 seconds. Call it Level 0:
+
+> You return a book. Is anyone waiting for it?
+> No: It goes back on the shelf. Yes: It goes to the next reader.
+
+Level 1 opens one box, such as how the library picks the next reader. Level 2
+covers what happens if that person never comes. Let the reader stop at any
+level. Put an exception in a sentence below the picture, not in another box.
 
 Give numbers a size, a basis for comparison and a time period. Choose the
 measure that answers the question. Keep the unit the same on both sides.
